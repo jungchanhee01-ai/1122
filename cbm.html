@@ -1,11 +1,27 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CBM 계산기</title>
+  <title>FUTURE GLS - CBM 계산기</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Remix Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+  <!-- Google Fonts (Pretendard) -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard.css" />
   <style>
-    :root {
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, "Noto Sans KR", sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+    }
+    .dynamic-nav {
+      font-size: 1rem;
+      gap: 2rem;
+    }
+
+    .cbm-page {
       --primary: #1a66ff;
       --primary-hover: #0052f5;
       --bg-page: #ffffff;
@@ -17,19 +33,7 @@
       --radius-lg: 14px;
       --radius-md: 8px;
       --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.04);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Noto Sans KR", sans-serif;
-    }
-
-    body {
-      background-color: var(--bg-page);
       color: var(--text-main);
-      padding: 40px 20px;
       line-height: 1.5;
     }
 
@@ -43,6 +47,7 @@
       font-weight: 700;
       margin-bottom: 8px;
       letter-spacing: -0.5px;
+      color: var(--text-main);
     }
 
     .cbm-header p {
@@ -91,11 +96,14 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 24px;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
     .card-title {
       font-size: 18px;
       font-weight: 700;
+      color: var(--text-main);
     }
 
     .required-note {
@@ -115,6 +123,7 @@
       font-weight: 600;
       padding-top: 10px;
       flex-shrink: 0;
+      color: var(--text-main);
     }
 
     .form-label span {
@@ -139,8 +148,8 @@
       flex-wrap: wrap;
     }
 
-    input[type="number"],
-    select {
+    .cbm-page input[type="number"],
+    .cbm-page select {
       height: 42px;
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
@@ -152,17 +161,17 @@
       transition: border-color 0.15s;
     }
 
-    input[type="number"]:focus,
-    select:focus {
+    .cbm-page input[type="number"]:focus,
+    .cbm-page select:focus {
       border-color: var(--primary);
     }
 
-    input[type="number"]::-webkit-outer-spin-button,
-    input[type="number"]::-webkit-inner-spin-button {
+    .cbm-page input[type="number"]::-webkit-outer-spin-button,
+    .cbm-page input[type="number"]::-webkit-inner-spin-button {
       -webkit-appearance: none;
       margin: 0;
     }
-    input[type="number"] {
+    .cbm-page input[type="number"] {
       -moz-appearance: textfield;
     }
 
@@ -365,10 +374,19 @@
       color: var(--text-sub);
     }
 
+    .spec-section {
+      background: #ffffff;
+      border: 1px solid #eef1f6;
+      border-radius: var(--radius-lg);
+      padding: 28px 32px;
+      box-shadow: var(--shadow-card);
+    }
+
     .spec-section h2 {
       font-size: 18px;
       font-weight: 700;
       margin-bottom: 14px;
+      color: var(--text-main);
     }
 
     .spec-table-wrap {
@@ -414,394 +432,753 @@
     }
 
     @media (max-width: 680px) {
-      .card { padding: 20px; }
+      .card,
+      .spec-section { padding: 20px; }
+      .result-section { padding: 20px 16px; }
       .form-row { flex-direction: column; }
       .form-label { width: 100%; padding-top: 0; margin-bottom: 8px; }
       .btn-primary { width: 100%; }
     }
   </style>
 </head>
-<body>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col justify-between antialiased selection:bg-orange-600 selection:text-white">
 
-<div class="cbm-wrapper">
-  <div class="cbm-header">
-    <h1>CBM 계산기</h1>
-    <p>화물 크기와 중량을 입력해 CBM, Revenue Ton, 필요 컨테이너 수량을 계산해 보세요.</p>
-  </div>
-
-  <div class="notice-bar">
-    <span class="notice-icon">i</span>
-    <span>최종 포장 후의 화물 정보를 입력해 주세요.</span>
-  </div>
-
-  <div class="card">
-    <div class="card-top">
-      <div class="card-title">화물정보 입력</div>
-      <div class="required-note">* 표시는 필수 입력 항목입니다.</div>
+  <!-- Top Bar -->
+  <div class="bg-slate-900 text-slate-300 text-xs py-2 px-4 border-b border-slate-800">
+    <div class="max-w-[1440px] mx-auto flex justify-between items-center px-4">
+      <div class="flex items-center gap-4">
+        <span class="flex items-center gap-1.5"><i class="ri-global-line text-orange-500"></i> SINCE 2013 · GLOBAL SMART FORWARDING</span>
+        <span class="hidden md:inline text-slate-700">|</span>
+        <span class="hidden md:inline text-slate-300" data-i18n="cs_center">고객센터: 02-712-0410(Rep) | 팩스: 02-712-0411 (평일 09:00 - 18:00)</span>
+      </div>
+      <div class="flex items-center gap-4 font-medium">
+        <a href="index.html#tracking" class="hover:text-orange-400 transition-colors" data-i18n="nav_tracking">화물 추적</a>
+        <a href="index.html#exchange" class="hover:text-orange-400 transition-colors" data-i18n="nav_exchange">환율 조회</a>
+        <a href="index.html#quote" class="hover:text-orange-400 transition-colors text-orange-400 font-bold" data-i18n="nav_quote">견적 요청</a>
+      </div>
     </div>
+  </div>
 
-    <div class="form-row">
-      <div class="form-label">화물 크기<span>*</span></div>
-      <div class="form-control-group">
-        <div class="input-guide">가로×세로×높이를 입력해 주세요.</div>
-        <div class="dimension-inputs">
-          <input type="number" id="width" class="dim-input" placeholder="0" min="0" step="any" />
-          <span class="multiply-sign">×</span>
-          <input type="number" id="depth" class="dim-input" placeholder="0" min="0" step="any" />
-          <span class="multiply-sign">×</span>
-          <input type="number" id="height" class="dim-input" placeholder="0" min="0" step="any" />
-          <select id="unit" class="unit-select">
-            <option value="cm" selected>cm</option>
-            <option value="mm">mm</option>
-            <option value="m">m</option>
-          </select>
+  <!-- Main Header -->
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md shadow-sm border-b border-slate-200">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 h-20 flex items-center justify-between gap-4">
+      <!-- 로고 영역 -->
+      <a href="index.html" class="flex items-center gap-2.5 shrink-0">
+        <img src="logo/logo.png" alt="FUTURE GLS 로고" class="h-16 sm:h-20 w-48 sm:w-64 object-contain mix-blend-multiply">
+      </a>
+      <!-- 중앙 네비게이션 -->
+      <nav class="hidden lg:flex items-center font-bold text-slate-700 dynamic-nav transition-all">
+        <a href="ceo.html" class="hover:text-orange-600 transition-colors whitespace-nowrap" data-i18n="menu_ceo">회사소개</a>
+        <a href="ocean.html" class="hover:text-orange-600 transition-colors whitespace-nowrap" data-i18n="menu_ocean">해상운송</a>
+        <a href="air.html" class="hover:text-orange-600 transition-colors whitespace-nowrap" data-i18n="menu_air">항공운송</a>
+        <a href="triangle.html" class="hover:text-orange-600 transition-colors whitespace-nowrap" data-i18n="menu_triangle">삼국간운송</a>
+        <a href="customs.html" class="hover:text-orange-600 transition-colors whitespace-nowrap" data-i18n="menu_customs">통관업무</a>
+        <a href="board.html" class="hover:text-orange-600 transition-colors whitespace-nowrap" data-i18n="menu_board">업계소식</a>
+      </nav>
+
+      <div id="authButtons" class="flex items-center gap-2.5 shrink-0">
+        <div class="relative">
+          <button type="button" onclick="toggleLangMenu(event)" id="currentLangBtn" class="inline-flex items-center gap-1.5 text-xs font-bold px-4 py-2.5 rounded-xl bg-slate-100 border border-slate-200 text-slate-700 hover:bg-slate-200 transition-all">
+            <i class="ri-global-line"></i> <span id="langBtnText">KOR</span> <i class="ri-arrow-down-s-line"></i>
+          </button>
+          <div id="langDropdown" class="hidden absolute right-0 mt-2 w-32 bg-white rounded-xl shadow-xl border border-slate-100 py-2 z-50 text-xs font-bold text-slate-700">
+            <a href="javascript:void(0);" onclick="changeLanguage('ko', 'KOR')" class="block px-4 py-2 hover:bg-slate-50 hover:text-orange-600">한국어</a>
+            <a href="javascript:void(0);" onclick="changeLanguage('en', 'ENG')" class="block px-4 py-2 hover:bg-slate-50 hover:text-orange-600">English</a>
+            <a href="javascript:void(0);" onclick="changeLanguage('zh-CN', 'CHN')" class="block px-4 py-2 hover:bg-slate-50 hover:text-orange-600">中文</a>
+            <a href="javascript:void(0);" onclick="changeLanguage('ja', 'JPN')" class="block px-4 py-2 hover:bg-slate-50 hover:text-orange-600">日本語</a>
+          </div>
+        </div>
+        <a href="index.html#tracking" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2.5 rounded-xl bg-slate-100 border border-slate-200 text-slate-700 hover:bg-slate-200 transition-all whitespace-nowrap">
+          <i class="ri-search-line"></i> <span data-i18n="btn_tracking">화물 추적</span>
+        </a>
+        <a href="index.html#quote" class="inline-flex items-center gap-1.5 text-xs font-bold px-4 py-2.5 rounded-xl bg-orange-600 text-white hover:bg-orange-700 transition-all shadow-md shadow-orange-600/20 whitespace-nowrap">
+          <span data-i18n="btn_quote">견적 요청</span> <i class="ri-arrow-right-line"></i>
+        </a>
+        <!-- 관리자 버튼 영역 -->
+        <div id="adminContainer" class="relative group py-2">
+          <a id="adminBtn" href="login/login.html" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-2.5 rounded-xl bg-slate-900 text-white hover:bg-slate-800 transition-all shadow-md whitespace-nowrap">
+            <i class="ri-user-settings-line"></i> <span data-i18n="btn_admin">Admin</span>
+          </a>
         </div>
       </div>
     </div>
+  </header>
 
-    <div class="form-row">
-      <div class="form-label">중량<span>*</span></div>
-      <div class="form-control-group">
-        <div class="single-input-wrap">
-          <input type="number" id="weight" placeholder="" min="0" step="any" />
-          <span class="unit-suffix">kg</span>
+  <!-- 본문 영역 -->
+  <main class="cbm-page py-12 sm:py-16 w-full flex-1">
+    <div class="cbm-wrapper px-4 sm:px-6">
+      <div class="cbm-header">
+        <h1 data-i18n="cbm_title">CBM 계산기</h1>
+        <p data-i18n="cbm_subtitle">화물 크기와 중량을 입력해 CBM, Revenue Ton, 필요 컨테이너 수량을 계산해 보세요.</p>
+      </div>
+
+      <div class="notice-bar">
+        <span class="notice-icon">i</span>
+        <span data-i18n="cbm_notice">최종 포장 후의 화물 정보를 입력해 주세요.</span>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-title" data-i18n="cbm_input_card_title">화물정보 입력</div>
+          <div class="required-note" data-i18n="cbm_required_note">* 표시는 필수 입력 항목입니다.</div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-label"><span data-i18n="cbm_label_size">화물 크기</span><span>*</span></div>
+          <div class="form-control-group">
+            <div class="input-guide" data-i18n="cbm_size_guide">가로×세로×높이를 입력해 주세요.</div>
+            <div class="dimension-inputs">
+              <input type="number" id="width" class="dim-input" placeholder="0" min="0" step="any" />
+              <span class="multiply-sign">×</span>
+              <input type="number" id="depth" class="dim-input" placeholder="0" min="0" step="any" />
+              <span class="multiply-sign">×</span>
+              <input type="number" id="height" class="dim-input" placeholder="0" min="0" step="any" />
+              <select id="unit" class="unit-select">
+                <option value="cm" selected>cm</option>
+                <option value="mm">mm</option>
+                <option value="m">m</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-label"><span data-i18n="cbm_label_weight">중량</span><span>*</span></div>
+          <div class="form-control-group">
+            <div class="single-input-wrap">
+              <input type="number" id="weight" placeholder="" min="0" step="any" />
+              <span class="unit-suffix">kg</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-label" data-i18n="cbm_label_qty">수량</div>
+          <div class="form-control-group">
+            <div class="single-input-wrap">
+              <input type="number" id="qty" value="1" min="1" step="1" />
+              <span class="unit-suffix" data-i18n="cbm_unit_ea">개</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn-primary" id="calcBtn" data-i18n="cbm_btn_calc">계산하기</button>
+        </div>
+      </div>
+
+      <div class="result-section">
+        <div class="result-header">
+          <div class="card-title" data-i18n="cbm_result_title">계산 결과</div>
+          <button type="button" class="btn-reset" id="resetBtn" data-i18n="cbm_btn_reset">초기화</button>
+        </div>
+
+        <div class="result-table-wrap">
+          <table class="result-table">
+            <thead>
+              <tr>
+                <th data-i18n="cbm_th_cargo">화물</th>
+                <th data-i18n="cbm_th_cbm">총 CBM</th>
+                <th data-i18n="cbm_th_rt">R/T</th>
+                <th data-i18n="cbm_th_cw">C/W (항공)</th>
+                <th data-i18n="cbm_th_cnt">필요 컨테이너 수</th>
+                <th>20'ft</th>
+                <th>40'ft</th>
+                <th>40'HC</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="resultBody">
+              <tr>
+                <td colspan="9" class="empty-state" data-i18n="cbm_empty_state">화물 정보를 입력하고 [계산하기] 버튼을 눌러주세요.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="result-footnote">
+          <span class="notice-icon">i</span>
+          <span data-i18n="cbm_footnote">화물특성 및 포장상태에 따라 적입수량의 차이가 있을 수 있습니다.</span>
+        </div>
+      </div>
+
+      <div class="spec-section">
+        <h2 data-i18n="cbm_spec_title">컨테이너 규격 참고표</h2>
+        <div class="spec-table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th data-i18n="cbm_spec_th_spec">규격</th>
+                <th>20'ft</th>
+                <th>40'ft</th>
+                <th>40'HC</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-i18n="cbm_spec_height">높이(Height)</td>
+                <td>8'6"</td>
+                <td>8'6"</td>
+                <td>9'6"</td>
+              </tr>
+              <tr>
+                <td data-i18n="cbm_spec_tare">자체 무게(Tare)</td>
+                <td>2,200kg</td>
+                <td>3,600kg</td>
+                <td>3,800kg</td>
+              </tr>
+              <tr>
+                <td data-i18n="cbm_spec_payload">적재 가능 무게(Payload)</td>
+                <td>28,280kg</td>
+                <td>28,900kg</td>
+                <td>28,700kg</td>
+              </tr>
+              <tr>
+                <td data-i18n="cbm_spec_gross">최대 총 무게(Max Gross)</td>
+                <td>30,480kg</td>
+                <td>32,500kg</td>
+                <td>32,500kg</td>
+              </tr>
+              <tr>
+                <td data-i18n="cbm_spec_door">도어(Door, 너비×높이)</td>
+                <td>2,340×2,280mm</td>
+                <td>2,340×2,280mm</td>
+                <td>2,340×2,585mm</td>
+              </tr>
+              <tr>
+                <td data-i18n="cbm_spec_interior">내부(Interior, 길이×너비×높이)</td>
+                <td>5,898×2,352×2,392mm</td>
+                <td>12,032×2,352×2,392mm</td>
+                <td>12,032×2,352×2,698mm</td>
+              </tr>
+              <tr>
+                <td data-i18n="cbm_spec_cubic">내부 용적(Interior Cubic)</td>
+                <td>33.2m³</td>
+                <td>67.6m³</td>
+                <td>76.3m³</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </div>
+  </main>
 
-    <div class="form-row">
-      <div class="form-label">수량</div>
-      <div class="form-control-group">
-        <div class="single-input-wrap">
-          <input type="number" id="qty" value="1" min="1" step="1" />
-          <span class="unit-suffix">개</span>
+  <footer class="bg-white text-slate-500 text-xs py-16 border-t border-slate-200">
+    <div class="max-w-7xl mx-auto px-12 sm:px-16 lg:px-20">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12 items-start">
+        <div>
+          <div class="flex items-center gap-2.5 text-slate-900 font-black text-lg mb-2">
+            <img src="logo/logo.png" alt="FUTURE GLS 로고" class="h-20 w-auto object-contain">
+          </div>
+          <p class="leading-relaxed text-slate-500" data-i18n="footer_desc">
+            글로벌 물류의 새로운 기준, FUTURE GLS.
+            고객의 <br>비즈니스 가치를 전 세계로 안전하게 전달합니다.
+          </p>
+        </div>
+        <div>
+          <h4 class="text-slate-900 font-bold mb-4 text-sm" data-i18n="footer_col1_title">주요 서비스</h4>
+          <ul class="space-y-2.5">
+            <li><a href="ocean.html" class="hover:text-orange-600 transition-colors" data-i18n="footer_s1">해상 운송 (FCL/LCL)</a></li>
+            <li><a href="air.html" class="hover:text-orange-600 transition-colors" data-i18n="footer_s2">항공 화물 운송</a></li>
+            <li><a href="customs.html" class="hover:text-orange-600 transition-colors" data-i18n="footer_s3">수출입 통관 대행</a></li>
+            <li><a href="board.html" class="hover:text-orange-600 transition-colors" data-i18n="footer_s4">업계 소식</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-slate-900 font-bold mb-4 text-sm" data-i18n="footer_col2_title">고객 센터</h4>
+          <p class="mb-1.5" data-i18n="footer_tel">전화: 02-712-0410(Rep)</p>
+          <p class="mb-1.5" data-i18n="footer_fax">팩스: 02-712-0411</p>
+          <p class="mb-1.5" data-i18n="footer_email">이메일: future@futuregls.com</p>
+          <p data-i18n="footer_hours">운영시간: 평일 09:00 - 18:00</p>
+        </div>
+        <div>
+          <h4 class="text-slate-900 font-bold mb-4 text-sm" data-i18n="footer_col3_title">본사 위치</h4>
+          <p class="leading-relaxed" data-i18n="footer_addr">
+            서울시 강남구 테헤란로 64길 13, 9층<br> (대치동, 풍림아이원레몬) <br>
+            사업자등록번호: 105-87-87676 | 대표이사: 정주만
+          </p>
         </div>
       </div>
+      <div class="pt-8 border-t border-slate-100 text-center text-slate-400">
+        <p>&copy; 2026 FUTURE GLS Co., Ltd. All rights reserved.</p>
+      </div>
     </div>
+  </footer>
 
-    <div class="btn-row">
-      <button type="button" class="btn-primary" id="calcBtn">계산하기</button>
-    </div>
-  </div>
-
-  <div class="result-section">
-    <div class="result-header">
-      <div class="card-title">계산 결과</div>
-      <button type="button" class="btn-reset" id="resetBtn">초기화</button>
-    </div>
-
-    <div class="result-table-wrap">
-      <table class="result-table">
-        <thead>
-          <tr>
-            <th>화물</th>
-            <th>총 CBM</th>
-            <th>R/T</th>
-            <th>C/W (항공)</th>
-            <th>필요 컨테이너 수</th>
-            <th>20'ft</th>
-            <th>40'ft</th>
-            <th>40'HC</th>
-            <th></th>
-          </tr>
-        </thead>
-        <tbody id="resultBody">
-          <tr>
-            <td colspan="9" class="empty-state">화물 정보를 입력하고 [계산하기] 버튼을 눌러주세요.</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="result-footnote">
-      <span class="notice-icon">i</span>
-      <span>화물특성 및 포장상태에 따라 적입수량의 차이가 있을 수 있습니다.</span>
-    </div>
-  </div>
-
-  <div class="spec-section">
-    <h2>컨테이너 규격 참고표</h2>
-    <div class="spec-table-wrap">
-      <table class="spec-table">
-        <thead>
-          <tr>
-            <th>규격</th>
-            <th>20'ft</th>
-            <th>40'ft</th>
-            <th>40'HC</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>높이(Height)</td>
-            <td>8'6"</td>
-            <td>8'6"</td>
-            <td>9'6"</td>
-          </tr>
-          <tr>
-            <td>자체 무게(Tare)</td>
-            <td>2,200kg</td>
-            <td>3,600kg</td>
-            <td>3,800kg</td>
-          </tr>
-          <tr>
-            <td>적재 가능 무게(Payload)</td>
-            <td>28,280kg</td>
-            <td>28,900kg</td>
-            <td>28,700kg</td>
-          </tr>
-          <tr>
-            <td>최대 총 무게(Max Gross)</td>
-            <td>30,480kg</td>
-            <td>32,500kg</td>
-            <td>32,500kg</td>
-          </tr>
-          <tr>
-            <td>도어(Door, 너비×높이)</td>
-            <td>2,340×2,280mm</td>
-            <td>2,340×2,280mm</td>
-            <td>2,340×2,585mm</td>
-          </tr>
-          <tr>
-            <td>내부(Interior, 길이×너비×높이)</td>
-            <td>5,898×2,352×2,392mm</td>
-            <td>12,032×2,352×2,392mm</td>
-            <td>12,032×2,352×2,698mm</td>
-          </tr>
-          <tr>
-            <td>내부 용적(Interior Cubic)</td>
-            <td>33.2m³</td>
-            <td>67.6m³</td>
-            <td>76.3m³</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</div>
-
-<script>
-  const CONTAINERS = {
-    ft20: { length: 5898, width: 2352, height: 2392, payload: 28280, cubic: 33.2 },
-    ft40: { length: 12032, width: 2352, height: 2392, payload: 28900, cubic: 67.6 },
-    hc40: { length: 12032, width: 2352, height: 2698, payload: 28700, cubic: 76.3 }
-  };
-
-  let cargoList = [];
-
-  function convertToMm(val, unit) {
-    if (unit === "mm") return val;
-    if (unit === "cm") return val * 10;
-    if (unit === "m") return val * 1000;
-    return val;
-  }
-
-  // 소수점 첫째 자리 올림 (0보다 크면 최소 0.1로 표시)
-  function ceilOneDecimal(num) {
-    if (num <= 0) return 0;
-    return Math.ceil(num * 10) / 10;
-  }
-
-  function calcFloorMaxCount(cLength, cWidth, itemL, itemW) {
-    if (itemL <= 0 || itemW <= 0) return 0;
-    const fitNormal = Math.floor(cLength / itemL) * Math.floor(cWidth / itemW);
-    const fitRotated = Math.floor(cLength / itemW) * Math.floor(cWidth / itemL);
-    return Math.max(fitNormal, fitRotated);
-  }
-
-  function calcContainerNeed(spec, wMm, dMm, hMm, weightKg, qty, totalCbm) {
-    const floorCap = calcFloorMaxCount(spec.length, spec.width, wMm, dMm);
-    const weightCap = weightKg > 0 ? Math.floor(spec.payload / weightKg) : Infinity;
-
-    let raw1, raw2;
-
-    if (hMm > spec.height || floorCap === 0) {
-      const byVol = totalCbm / spec.cubic;
-      const byWeight = (weightKg * qty) / spec.payload;
-      raw1 = Math.max(byVol, byWeight);
-      raw2 = Math.max(byVol / 2, byWeight);
-    } else {
-      const cap1Tier = Math.min(floorCap, weightCap);
-      const canStack2 = hMm * 2 <= spec.height;
-      const cap2Tier = Math.min(canStack2 ? floorCap * 2 : floorCap, weightCap);
-
-      raw1 = cap1Tier > 0 ? qty / cap1Tier : 0;
-      raw2 = cap2Tier > 0 ? qty / cap2Tier : 0;
-    }
-
-    return {
-      tier1: ceilOneDecimal(raw1),
-      tier2: ceilOneDecimal(raw2)
+  <script>
+    const i18nData = {
+      en: {
+        cs_center: "Customer Center: 02-712-0410(Rep) | Fax: 02-712-0411 (Weekdays 09:00 - 18:00)",
+        nav_tracking: "Cargo Tracking",
+        nav_exchange: "Exchange Rates",
+        nav_quote: "Get a Quote",
+        logo_sub: "Global Logistics",
+        menu_ceo: "About Us",
+        menu_air: "Air Freight",
+        menu_ocean: "Ocean Freight",
+        menu_triangle: "Triangle Trade",
+        menu_customs: "Customs",
+        menu_board: "Industry News",
+        btn_tracking: "Cargo Tracking",
+        btn_quote: "Request Quote",
+        btn_admin: "Admin",
+        cbm_title: "CBM Calculator",
+        cbm_subtitle: "Enter cargo dimensions and weight to calculate CBM, Revenue Ton, and required container quantities.",
+        cbm_notice: "Please enter cargo information after final packaging.",
+        cbm_input_card_title: "Cargo Information",
+        cbm_required_note: "* indicates required fields.",
+        cbm_label_size: "Dimensions",
+        cbm_size_guide: "Please enter Length × Width × Height.",
+        cbm_label_weight: "Weight",
+        cbm_label_qty: "Quantity",
+        cbm_unit_ea: "pcs",
+        cbm_btn_calc: "Calculate",
+        cbm_result_title: "Calculation Results",
+        cbm_btn_reset: "Reset",
+        cbm_th_cargo: "Cargo",
+        cbm_th_cbm: "Total CBM",
+        cbm_th_rt: "R/T",
+        cbm_th_cw: "C/W (Air)",
+        cbm_th_cnt: "Required Containers",
+        cbm_empty_state: "Enter cargo information and click [Calculate].",
+        cbm_footnote: "Actual loading capacity may vary depending on cargo characteristics and packaging condition.",
+        cbm_spec_title: "Container Specification Reference",
+        cbm_spec_th_spec: "Spec",
+        cbm_spec_height: "Height",
+        cbm_spec_tare: "Tare Weight",
+        cbm_spec_payload: "Max Payload",
+        cbm_spec_gross: "Max Gross",
+        cbm_spec_door: "Door (W×H)",
+        cbm_spec_interior: "Interior (L×W×H)",
+        cbm_spec_cubic: "Interior Cubic",
+        footer_desc: "New standard in global logistics, FUTURE GLS.<br>Safely delivering your business value worldwide.",
+        footer_col1_title: "Key Services",
+        footer_s1: "Ocean Freight (FCL/LCL)",
+        footer_s2: "Air Freight",
+        footer_s3: "Customs Clearance Agency",
+        footer_s4: "Industry News",
+        footer_col2_title: "Customer Center",
+        footer_tel: "Tel: 02-712-0410(Rep)",
+        footer_fax: "Fax: 02-712-0411",
+        footer_email: "Email: future@futuregls.com",
+        footer_hours: "Hours: Weekdays 09:00 - 18:00",
+        footer_col3_title: "Head Office",
+        footer_addr: "9th Floor, 13 Teheran-ro 64-gil, Gangnam-gu, Seoul, Korea<br>Business Registration No.: 105-87-87676 <br> CEO: Juman Jung"
+      },
+      "zh-CN": {
+        cs_center: "客服中心：02-712-0410(Rep) | 传真：02-712-0411 (工作日 09:00 - 18:00)",
+        nav_tracking: "货物追踪",
+        nav_exchange: "汇率查询",
+        nav_quote: "报价申请",
+        logo_sub: "Global Logistics",
+        menu_ceo: "公司介绍",
+        menu_air: "航空运输",
+        menu_ocean: "海上运输",
+        menu_triangle: "三角贸易",
+        menu_customs: "清关业务",
+        menu_board: "行业动态",
+        btn_tracking: "货物追踪",
+        btn_quote: "报价申请",
+        btn_admin: "Admin",
+        cbm_title: "CBM 计算器",
+        cbm_subtitle: "输入货物尺寸和重量，计算 CBM、计费吨（R/T）及所需集装箱数量。",
+        cbm_notice: "请输入最终包装后的货物信息。",
+        cbm_input_card_title: "输入货物信息",
+        cbm_required_note: "* 号为必填项。",
+        cbm_label_size: "货物尺寸",
+        cbm_size_guide: "请输入长×宽×高。",
+        cbm_label_weight: "重量",
+        cbm_label_qty: "数量",
+        cbm_unit_ea: "件",
+        cbm_btn_calc: "计算",
+        cbm_result_title: "计算结果",
+        cbm_btn_reset: "重置",
+        cbm_th_cargo: "货物",
+        cbm_th_cbm: "总 CBM",
+        cbm_th_rt: "R/T",
+        cbm_th_cw: "C/W (空运)",
+        cbm_th_cnt: "所需集装箱数",
+        cbm_empty_state: "请输入货物信息并点击 [计算] 按钮。",
+        cbm_footnote: "实际装载数量可能因货物特性及包装状态而有所差异。",
+        cbm_spec_title: "集装箱规格参考表",
+        cbm_spec_th_spec: "规格",
+        cbm_spec_height: "高度(Height)",
+        cbm_spec_tare: "自重(Tare)",
+        cbm_spec_payload: "最大载重(Payload)",
+        cbm_spec_gross: "最大总重(Max Gross)",
+        cbm_spec_door: "箱门(Door, 宽×高)",
+        cbm_spec_interior: "内部尺寸(Interior, 长×宽×高)",
+        cbm_spec_cubic: "内部容积(Interior Cubic)",
+        footer_desc: "全球物流新标准，FUTURE GLS。<br>将您的商业价值安全送达全球。",
+        footer_col1_title: "主要服务",
+        footer_s1: "海运服务 (FCL/LCL)",
+        footer_s2: "空运服务",
+        footer_s3: "进出口报关代理",
+        footer_s4: "行业动态",
+        footer_col2_title: "客服中心",
+        footer_tel: "电话：02-712-0410(Rep)",
+        footer_fax: "传真：02-712-0411",
+        footer_email: "电子邮箱：future@futuregls.com",
+        footer_hours: "营业时间：工作日 09:00 - 18:00",
+        footer_col3_title: "总部地址",
+        footer_addr: "首尔特别市江南区德黑兰路64街13号9楼 (大峙洞、枫林I-One Lemon)<br>企业注册号: 105-87-87676  <br>代表理事: 郑周满"
+      },
+      ja: {
+        cs_center: "カスタマーセンター：02-712-0410(Rep) | FAX：02-712-0411 (平日 09:00 - 18:00)",
+        nav_tracking: "貨物追跡",
+        nav_exchange: "為替照会",
+        nav_quote: "お見積り",
+        logo_sub: "Global Logistics",
+        menu_ceo: "会社紹介",
+        menu_air: "航空輸送",
+        menu_ocean: "海上輸送",
+        menu_triangle: "三国間輸送",
+        menu_customs: "通関業務",
+        menu_board: "業界ニュース",
+        btn_tracking: "貨物追跡",
+        btn_quote: "お見積り",
+        btn_admin: "Admin",
+        cbm_title: "CBM 計算機",
+        cbm_subtitle: "貨物のサイズと重量を入力して、CBM、レベニュートン、必要なコンテナ本数を計算できます。",
+        cbm_notice: "最終梱包後の貨物情報を入力してください。",
+        cbm_input_card_title: "貨物情報の入力",
+        cbm_required_note: "* 印は必須入力項目です。",
+        cbm_label_size: "貨物サイズ",
+        cbm_size_guide: "縦×横×高さを入力してください。",
+        cbm_label_weight: "重量",
+        cbm_label_qty: "数量",
+        cbm_unit_ea: "個",
+        cbm_btn_calc: "計算する",
+        cbm_result_title: "計算結果",
+        cbm_btn_reset: "初期化",
+        cbm_th_cargo: "貨物",
+        cbm_th_cbm: "総 CBM",
+        cbm_th_rt: "R/T",
+        cbm_th_cw: "C/W (航空)",
+        cbm_th_cnt: "必要コンテナ数",
+        cbm_empty_state: "貨物情報を入力して [計算する] ボタンを押してください。",
+        cbm_footnote: "貨物の特性や梱包状態によって積載数量が異なる場合があります。",
+        cbm_spec_title: "コンテナ規格参考表",
+        cbm_spec_th_spec: "規格",
+        cbm_spec_height: "高さ(Height)",
+        cbm_spec_tare: "自重(Tare)",
+        cbm_spec_payload: "最大積載重量(Payload)",
+        cbm_spec_gross: "最大総重量(Max Gross)",
+        cbm_spec_door: "ドア(Door, 幅×高さ)",
+        cbm_spec_interior: "内寸(Interior, 長さ×幅×高さ)",
+        cbm_spec_cubic: "内容積(Interior Cubic)",
+        footer_desc: "グローバル物流の新しい基準、FUTURE GLS。<br>お客様のビジネス価値を世界中へ安全にお届けします。",
+        footer_col1_title: "主なサービス",
+        footer_s1: "海上輸送 (FCL/LCL)",
+        footer_s2: "航空貨物輸送",
+        footer_s3: "輸出入通関代行",
+        footer_s4: "業界ニュース",
+        footer_col2_title: "カスタマーセンター",
+        footer_tel: "電話：02-712-0410(Rep)",
+        footer_fax: "ファックス：02-712-0411",
+        footer_email: "メール：future@futuregls.com",
+        footer_hours: "営業時間：平日 09:00 - 18:00",
+        footer_col3_title: "本社所在地",
+        footer_addr: "ソウル市江南区テヘラン路64キル13、9階 (大峙洞、豊林アイワンレモン)<br>事業者登録番号：105-87-87676 | 代表取締役：チョン・ジュマン"
+      }
     };
-  }
 
-  function addCargo() {
-    const w = parseFloat(document.getElementById("width").value);
-    const d = parseFloat(document.getElementById("depth").value);
-    const h = parseFloat(document.getElementById("height").value);
-    const unit = document.getElementById("unit").value;
-    const weight = parseFloat(document.getElementById("weight").value);
-    const qty = parseInt(document.getElementById("qty").value, 10) || 1;
+    const originalTextCache = new Map();
 
-    if (!w || w <= 0 || !d || d <= 0 || !h || h <= 0) {
-      alert("화물 크기(가로, 세로, 높이)를 정확히 입력해 주세요.");
-      return;
-    }
-    if (isNaN(weight) || weight <= 0) {
-      alert("화물 중량(kg)을 정확히 입력해 주세요.");
-      return;
-    }
-    if (qty <= 0) {
-      alert("수량은 1개 이상 입력해 주세요.");
-      return;
-    }
+    window.addEventListener('DOMContentLoaded', () => {
+      const isLoggedIn = localStorage.getItem('isAdminLoggedIn');
+      const adminContainer = document.getElementById('adminContainer');
 
-    const wMm = convertToMm(w, unit);
-    const dMm = convertToMm(d, unit);
-    const hMm = convertToMm(h, unit);
+      if (adminContainer) {
+        if (isLoggedIn === 'true') {
+          adminContainer.innerHTML = `
+            <div class="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold text-slate-800 bg-white px-3.5 py-2.5 rounded-xl border border-slate-200 shadow-sm shrink-0 cursor-pointer select-none">
+              <i class="ri-user-star-line text-orange-600"></i> Admin(FUTURE)
+            </div>
+            <div class="hidden group-hover:block absolute right-0 top-full w-28 bg-white rounded-xl shadow-xl border border-slate-100 py-1.5 z-50 text-xs font-bold text-slate-700">
+              <a href="javascript:void(0);" onclick="localStorage.removeItem('isAdminLoggedIn'); location.reload();" class="block px-4 py-2 hover:bg-slate-50 hover:text-red-600 text-center">로그아웃</a>
+            </div>
+          `;
+        } else {
+          adminContainer.innerHTML = `
+            <a href="login/login.html" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-2.5 rounded-xl bg-slate-900 text-white hover:bg-slate-800 transition-all shadow-md whitespace-nowrap">
+              <i class="ri-user-settings-line"></i> <span data-i18n="btn_admin">Admin</span>
+            </a>
+            <div class="hidden group-hover:block absolute right-0 top-full w-28 bg-white rounded-xl shadow-xl border border-slate-100 py-1.5 z-50 text-xs font-bold text-slate-700">
+              <a href="login/login.html" class="block px-4 py-2 hover:bg-slate-50 hover:text-orange-600 text-center">로그인</a>
+            </div>
+          `;
+        }
+      }
 
-    const wCm = wMm / 10;
-    const dCm = dMm / 10;
-    const hCm = hMm / 10;
-
-    const unitVolumeCm3 = wCm * dCm * hCm;
-    const totalVolumeCm3 = unitVolumeCm3 * qty;
-    const totalCbm = totalVolumeCm3 / 1000000;
-
-    const totalWeightKg = weight * qty;
-    const totalTon = totalWeightKg / 1000;
-    const rt = Math.max(totalCbm, totalTon);
-
-    const volWeightKg = totalVolumeCm3 / 6000;
-    const cw = Math.max(totalWeightKg, volWeightKg);
-
-    const c20 = calcContainerNeed(CONTAINERS.ft20, wMm, dMm, hMm, weight, qty, totalCbm);
-    const c40 = calcContainerNeed(CONTAINERS.ft40, wMm, dMm, hMm, weight, qty, totalCbm);
-    const c40hc = calcContainerNeed(CONTAINERS.hc40, wMm, dMm, hMm, weight, qty, totalCbm);
-
-    cargoList.push({
-      id: Date.now(),
-      specText: `${w}×${d}×${h}${unit} · ${weight}kg · ${qty}개`,
-      totalVolumeCm3,
-      totalWeightKg,
-      totalCbm,
-      rt,
-      cw,
-      c20,
-      c40,
-      c40hc
+      document.querySelectorAll('[data-i18n]').forEach(el => originalTextCache.set(el, el.innerHTML));
+      const savedLang = localStorage.getItem('site_lang') || 'ko';
+      if (savedLang !== 'ko') {
+        const map = { 'en': 'ENG', 'zh-CN': 'CHN', 'ja': 'JPN' };
+        applyCustomLanguage(savedLang, map[savedLang] || 'KOR');
+      }
+      setTimeout(() => document.body.classList.add('translated'), 100);
     });
 
-    renderTable();
-  }
-
-  function removeCargo(id) {
-    cargoList = cargoList.filter(item => item.id !== id);
-    renderTable();
-  }
-
-  function resetAll() {
-    cargoList = [];
-    document.getElementById("width").value = "";
-    document.getElementById("depth").value = "";
-    document.getElementById("height").value = "";
-    document.getElementById("weight").value = "";
-    document.getElementById("qty").value = "1";
-    document.getElementById("unit").value = "cm";
-    renderTable();
-  }
-
-  function renderTable() {
-    const tbody = document.getElementById("resultBody");
-
-    if (cargoList.length === 0) {
-      tbody.innerHTML = `
-        <tr>
-          <td colspan="9" class="empty-state">화물 정보를 입력하고 [계산하기] 버튼을 눌러주세요.</td>
-        </tr>
-      `;
-      return;
+    function toggleLangMenu(e) {
+      e.stopPropagation();
+      document.getElementById('langDropdown').classList.toggle('hidden');
     }
 
-    let sumVolumeCm3 = 0;
-    let sumWeightKg = 0;
-    let sumCbm = 0;
-    let sum20T1 = 0, sum20T2 = 0;
-    let sum40T1 = 0, sum40T2 = 0;
-    let sumHcT1 = 0, sumHcT2 = 0;
-
-    let rowsHtml = cargoList.map((item, idx) => {
-      sumVolumeCm3 += item.totalVolumeCm3;
-      sumWeightKg += item.totalWeightKg;
-      sumCbm += item.totalCbm;
-      sum20T1 += item.c20.tier1;
-      sum20T2 += item.c20.tier2;
-      sum40T1 += item.c40.tier1;
-      sum40T2 += item.c40.tier2;
-      sumHcT1 += item.c40hc.tier1;
-      sumHcT2 += item.c40hc.tier2;
-
-      return `
-        <tr>
-          <td>
-            <div class="cargo-name">화물 ${idx + 1}</div>
-            <div class="cargo-spec">${item.specText}</div>
-          </td>
-          <td class="val-bold">${item.totalCbm.toFixed(3)} CBM</td>
-          <td class="val-bold">${item.rt.toFixed(2)} CBM</td>
-          <td class="val-bold">${item.cw.toFixed(2)} kg</td>
-          <td>
-            <div class="stack-label">1단 적재<br>2단 적재</div>
-          </td>
-          <td>
-            <div class="stack-val">${item.c20.tier1.toFixed(1)}개<br>${item.c20.tier2.toFixed(1)}개</div>
-          </td>
-          <td>
-            <div class="stack-val">${item.c40.tier1.toFixed(1)}개<br>${item.c40.tier2.toFixed(1)}개</div>
-          </td>
-          <td>
-            <div class="stack-val">${item.c40hc.tier1.toFixed(1)}개<br>${item.c40hc.tier2.toFixed(1)}개</div>
-          </td>
-          <td>
-            <button type="button" class="btn-delete" onclick="removeCargo(${item.id})">삭제</button>
-          </td>
-        </tr>
-      `;
-    }).join("");
-
-    if (cargoList.length > 1) {
-      const totalRt = Math.max(sumCbm, sumWeightKg / 1000);
-      const totalCw = Math.max(sumWeightKg, sumVolumeCm3 / 6000);
-
-      rowsHtml += `
-        <tr class="total-row">
-          <td>총 합계</td>
-          <td>${sumCbm.toFixed(3)} CBM</td>
-          <td>${totalRt.toFixed(3)} CBM</td>
-          <td>${totalCw.toFixed(2)} kg</td>
-          <td>
-            <div class="stack-label">1단 적재<br>2단 적재</div>
-          </td>
-          <td>${sum20T1.toFixed(1)}개<br>${sum20T2.toFixed(1)}개</td>
-          <td>${sum40T1.toFixed(1)}개<br>${sum40T2.toFixed(1)}개</td>
-          <td>${sumHcT1.toFixed(1)}개<br>${sumHcT2.toFixed(1)}개</td>
-          <td></td>
-        </tr>
-      `;
-    }
-
-    tbody.innerHTML = rowsHtml;
-  }
-
-  document.getElementById("calcBtn").addEventListener("click", addCargo);
-  document.getElementById("resetBtn").addEventListener("click", resetAll);
-
-  document.querySelectorAll(".card input").forEach(input => {
-    input.addEventListener("keydown", e => {
-      if (e.key === "Enter") addCargo();
+    window.addEventListener('click', () => {
+      const dropdown = document.getElementById('langDropdown');
+      if (dropdown) dropdown.classList.add('hidden');
     });
-  });
-</script>
+
+    function changeLanguage(langCode, labelText) {
+      localStorage.setItem('site_lang', langCode);
+      document.documentElement.setAttribute('lang', langCode);
+      document.getElementById('langBtnText').innerText = labelText;
+      applyCustomLanguage(langCode, labelText);
+      document.getElementById('langDropdown').classList.add('hidden');
+    }
+
+    function applyCustomLanguage(lang, labelText = 'KOR') {
+      document.getElementById('langBtnText').innerText = labelText;
+      if (lang === 'ko') {
+        document.querySelectorAll('[data-i18n]').forEach(el => el.innerHTML = originalTextCache.get(el));
+        return;
+      }
+      const dict = i18nData[lang];
+      if (!dict) return;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.innerHTML = dict[key];
+      });
+    }
+
+    const CONTAINERS = {
+      ft20: { length: 5898, width: 2352, height: 2392, payload: 28280, cubic: 33.2 },
+      ft40: { length: 12032, width: 2352, height: 2392, payload: 28900, cubic: 67.6 },
+      hc40: { length: 12032, width: 2352, height: 2698, payload: 28700, cubic: 76.3 }
+    };
+
+    let cargoList = [];
+
+    function convertToMm(val, unit) {
+      if (unit === "mm") return val;
+      if (unit === "cm") return val * 10;
+      if (unit === "m") return val * 1000;
+      return val;
+    }
+
+    // 소수점 첫째 자리 올림 (0보다 크면 최소 0.1로 표시)
+    function ceilOneDecimal(num) {
+      if (num <= 0) return 0;
+      return Math.ceil(num * 10) / 10;
+    }
+
+    function calcFloorMaxCount(cLength, cWidth, itemL, itemW) {
+      if (itemL <= 0 || itemW <= 0) return 0;
+      const fitNormal = Math.floor(cLength / itemL) * Math.floor(cWidth / itemW);
+      const fitRotated = Math.floor(cLength / itemW) * Math.floor(cWidth / itemL);
+      return Math.max(fitNormal, fitRotated);
+    }
+
+    function calcContainerNeed(spec, wMm, dMm, hMm, weightKg, qty, totalCbm) {
+      const floorCap = calcFloorMaxCount(spec.length, spec.width, wMm, dMm);
+      const weightCap = weightKg > 0 ? Math.floor(spec.payload / weightKg) : Infinity;
+
+      let raw1, raw2;
+
+      if (hMm > spec.height || floorCap === 0) {
+        const byVol = totalCbm / spec.cubic;
+        const byWeight = (weightKg * qty) / spec.payload;
+        raw1 = Math.max(byVol, byWeight);
+        raw2 = Math.max(byVol / 2, byWeight);
+      } else {
+        const cap1Tier = Math.min(floorCap, weightCap);
+        const canStack2 = hMm * 2 <= spec.height;
+        const cap2Tier = Math.min(canStack2 ? floorCap * 2 : floorCap, weightCap);
+
+        raw1 = cap1Tier > 0 ? qty / cap1Tier : 0;
+        raw2 = cap2Tier > 0 ? qty / cap2Tier : 0;
+      }
+
+      return {
+        tier1: ceilOneDecimal(raw1),
+        tier2: ceilOneDecimal(raw2)
+      };
+    }
+
+    function addCargo() {
+      const w = parseFloat(document.getElementById("width").value);
+      const d = parseFloat(document.getElementById("depth").value);
+      const h = parseFloat(document.getElementById("height").value);
+      const unit = document.getElementById("unit").value;
+      const weight = parseFloat(document.getElementById("weight").value);
+      const qty = parseInt(document.getElementById("qty").value, 10) || 1;
+
+      if (!w || w <= 0 || !d || d <= 0 || !h || h <= 0) {
+        alert("화물 크기(가로, 세로, 높이)를 정확히 입력해 주세요.");
+        return;
+      }
+      if (isNaN(weight) || weight <= 0) {
+        alert("화물 중량(kg)을 정확히 입력해 주세요.");
+        return;
+      }
+      if (qty <= 0) {
+        alert("수량은 1개 이상 입력해 주세요.");
+        return;
+      }
+
+      const wMm = convertToMm(w, unit);
+      const dMm = convertToMm(d, unit);
+      const hMm = convertToMm(h, unit);
+
+      const wCm = wMm / 10;
+      const dCm = dMm / 10;
+      const hCm = hMm / 10;
+
+      const unitVolumeCm3 = wCm * dCm * hCm;
+      const totalVolumeCm3 = unitVolumeCm3 * qty;
+      const totalCbm = totalVolumeCm3 / 1000000;
+
+      const totalWeightKg = weight * qty;
+      const totalTon = totalWeightKg / 1000;
+      const rt = Math.max(totalCbm, totalTon);
+
+      const volWeightKg = totalVolumeCm3 / 6000;
+      const cw = Math.max(totalWeightKg, volWeightKg);
+
+      const c20 = calcContainerNeed(CONTAINERS.ft20, wMm, dMm, hMm, weight, qty, totalCbm);
+      const c40 = calcContainerNeed(CONTAINERS.ft40, wMm, dMm, hMm, weight, qty, totalCbm);
+      const c40hc = calcContainerNeed(CONTAINERS.hc40, wMm, dMm, hMm, weight, qty, totalCbm);
+
+      cargoList.push({
+        id: Date.now(),
+        specText: `${w}×${d}×${h}${unit} · ${weight}kg · ${qty}개`,
+        totalVolumeCm3,
+        totalWeightKg,
+        totalCbm,
+        rt,
+        cw,
+        c20,
+        c40,
+        c40hc
+      });
+
+      renderTable();
+    }
+
+    function removeCargo(id) {
+      cargoList = cargoList.filter(item => item.id !== id);
+      renderTable();
+    }
+
+    function resetAll() {
+      cargoList = [];
+      document.getElementById("width").value = "";
+      document.getElementById("depth").value = "";
+      document.getElementById("height").value = "";
+      document.getElementById("weight").value = "";
+      document.getElementById("qty").value = "1";
+      document.getElementById("unit").value = "cm";
+      renderTable();
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById("resultBody");
+
+      if (cargoList.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="9" class="empty-state" data-i18n="cbm_empty_state">화물 정보를 입력하고 [계산하기] 버튼을 눌러주세요.</td>
+          </tr>
+        `;
+        const savedLang = localStorage.getItem('site_lang') || 'ko';
+        if (savedLang !== 'ko') {
+          const map = { 'en': 'ENG', 'zh-CN': 'CHN', 'ja': 'JPN' };
+          applyCustomLanguage(savedLang, map[savedLang] || 'KOR');
+        }
+        return;
+      }
+
+      let sumVolumeCm3 = 0;
+      let sumWeightKg = 0;
+      let sumCbm = 0;
+      let sum20T1 = 0, sum20T2 = 0;
+      let sum40T1 = 0, sum40T2 = 0;
+      let sumHcT1 = 0, sumHcT2 = 0;
+
+      let rowsHtml = cargoList.map((item, idx) => {
+        sumVolumeCm3 += item.totalVolumeCm3;
+        sumWeightKg += item.totalWeightKg;
+        sumCbm += item.totalCbm;
+        sum20T1 += item.c20.tier1;
+        sum20T2 += item.c20.tier2;
+        sum40T1 += item.c40.tier1;
+        sum40T2 += item.c40.tier2;
+        sumHcT1 += item.c40hc.tier1;
+        sumHcT2 += item.c40hc.tier2;
+
+        return `
+          <tr>
+            <td>
+              <div class="cargo-name">화물 ${idx + 1}</div>
+              <div class="cargo-spec">${item.specText}</div>
+            </td>
+            <td class="val-bold">${item.totalCbm.toFixed(3)} CBM</td>
+            <td class="val-bold">${item.rt.toFixed(2)} CBM</td>
+            <td class="val-bold">${item.cw.toFixed(2)} kg</td>
+            <td>
+              <div class="stack-label">1단 적재<br>2단 적재</div>
+            </td>
+            <td>
+              <div class="stack-val">${item.c20.tier1.toFixed(1)}개<br>${item.c20.tier2.toFixed(1)}개</div>
+            </td>
+            <td>
+              <div class="stack-val">${item.c40.tier1.toFixed(1)}개<br>${item.c40.tier2.toFixed(1)}개</div>
+            </td>
+            <td>
+              <div class="stack-val">${item.c40hc.tier1.toFixed(1)}개<br>${item.c40hc.tier2.toFixed(1)}개</div>
+            </td>
+            <td>
+              <button type="button" class="btn-delete" onclick="removeCargo(${item.id})">삭제</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      if (cargoList.length > 1) {
+        const totalRt = Math.max(sumCbm, sumWeightKg / 1000);
+        const totalCw = Math.max(sumWeightKg, sumVolumeCm3 / 6000);
+
+        rowsHtml += `
+          <tr class="total-row">
+            <td>총 합계</td>
+            <td>${sumCbm.toFixed(3)} CBM</td>
+            <td>${totalRt.toFixed(3)} CBM</td>
+            <td>${totalCw.toFixed(2)} kg</td>
+            <td>
+              <div class="stack-label">1단 적재<br>2단 적재</div>
+            </td>
+            <td>${sum20T1.toFixed(1)}개<br>${sum20T2.toFixed(1)}개</td>
+            <td>${sum40T1.toFixed(1)}개<br>${sum40T2.toFixed(1)}개</td>
+            <td>${sumHcT1.toFixed(1)}개<br>${sumHcT2.toFixed(1)}개</td>
+            <td></td>
+          </tr>
+        `;
+      }
+
+      tbody.innerHTML = rowsHtml;
+    }
+
+    document.getElementById("calcBtn").addEventListener("click", addCargo);
+    document.getElementById("resetBtn").addEventListener("click", resetAll);
+
+    document.querySelectorAll(".card input").forEach(input => {
+      input.addEventListener("keydown", e => {
+        if (e.key === "Enter") addCargo();
+      });
+    });
+  </script>
 
 </body>
 </html>
