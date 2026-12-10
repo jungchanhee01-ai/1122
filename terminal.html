@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FUTURE GLS - 터미널 정보 조회</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Remix Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+  <!-- Google Fonts (Pretendard) -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard.css" />
+  <style>
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, "Noto Sans KR", sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+    }
+    .dynamic-nav {
+      font-size: 1rem;
+      gap: 2rem;
+    }
+    .term-table th,
+    .term-table td {
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col justify-between antialiased selection:bg-orange-600 selection:text-white">
+
+  <!-- Top Bar -->
+  <div class="bg-slate-900 text-slate-300 text-xs py-2 px-4 border-b border-slate-800">
+    <div class="max-w-[1440px] mx-auto flex justify-between items-center px-4">
+      <div class="flex items-center gap-4">
+        <span class="flex items-center gap-1.5"><i class="ri-global-line text-orange-500"></i> SINCE 2013 · GLOBAL SMART FORWARDING</span>
+        <span class="hidden md:inline text-slate-700">|</span>
+        <span class="hidden md:inline text-slate-300" data-i18n="cs_center">고객센터: 02-712-0410(Rep) | 팩스: 02-712-0411 (평일 09:00 - 18:00)</span>
+      </div>
+      <div class="flex items-center gap-4 font-medium">
+        <a href="index.html#tracking" class="hover:text-orange-400 transition-colors" data-i18n="nav_tracking">화물 추적</a>
+        <a href="index.html#exchange" class="hover:text-orange-400 transition-colors" data-i18n="nav_exchange">환율 조회</a>
+        <a href="index.html#quote" class="hover:text-orange-400 transition-colors text-orange-400 font-bold" data-i18n="nav_quote">견적 요청</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Header -->
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md shadow-sm border-b border-slate-200">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 h-20 flex items-center justify-between gap-4">
+      <!-- 로고 영역 -->
+      <a href="index.html" class="flex items-center gap-2.5 shrink-0">
+        <img src="logo/logo.png" alt="FUTURE GLS 로고" class="h-16 sm:h-20 w-48 sm:w-64 object-contain mix-blend-multiply">
+      </a>
+      <!-- 중앙 네비게이션 -->
+      <nav class="hidden lg:flex items-center font-bold text-slate-700 dynamic-nav transition-all">
+        <a href="ceo.html" class="hover:text-orange-600 transition-colors whitespace-nowrap" data-i18n="menu_ceo">회사소개</a>
+        <a href="ocean.html" class="hover:text-orange-600 transition-colors whitespace-nowrap" data-i18n="menu_ocean">해상운송</a>
+        <a href="air.html" class="hover:text-orange-600 transition-colors whitespace-nowrap" data-i18n="menu_air">항공운송</a>
+        <a href="triangle.html" class="hover:text-orange-600 transition-colors whitespace-nowrap" data-i18n="menu_triangle">삼국간운송</a>
+        <a href="customs.html" class="hover:text-orange-600 transition-colors whitespace-nowrap" data-i18n="menu_customs">통관업무</a>
+        <a href="board.html" class="hover:text-orange-600 transition-colors whitespace-nowrap" data-i18n="menu_board">업계소식</a>
+      </nav>
+
+      <div id="authButtons" class="flex items-center gap-2.5 shrink-0">
+        <div class="relative">
+          <button type="button" onclick="toggleLangMenu(event)" id="currentLangBtn" class="inline-flex items-center gap-1.5 text-xs font-bold px-4 py-2.5 rounded-xl bg-slate-100 border border-slate-200 text-slate-700 hover:bg-slate-200 transition-all">
+            <i class="ri-global-line"></i> <span id="langBtnText">KOR</span> <i class="ri-arrow-down-s-line"></i>
+          </button>
+          <div id="langDropdown" class="hidden absolute right-0 mt-2 w-32 bg-white rounded-xl shadow-xl border border-slate-100 py-2 z-50 text-xs font-bold text-slate-700">
+            <a href="javascript:void(0);" onclick="changeLanguage('ko', 'KOR')" class="block px-4 py-2 hover:bg-slate-50 hover:text-orange-600">한국어</a>
+            <a href="javascript:void(0);" onclick="changeLanguage('en', 'ENG')" class="block px-4 py-2 hover:bg-slate-50 hover:text-orange-600">English</a>
+            <a href="javascript:void(0);" onclick="changeLanguage('zh-CN', 'CHN')" class="block px-4 py-2 hover:bg-slate-50 hover:text-orange-600">中文</a>
+            <a href="javascript:void(0);" onclick="changeLanguage('ja', 'JPN')" class="block px-4 py-2 hover:bg-slate-50 hover:text-orange-600">日本語</a>
+          </div>
+        </div>
+        <a href="index.html#tracking" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2.5 rounded-xl bg-slate-100 border border-slate-200 text-slate-700 hover:bg-slate-200 transition-all whitespace-nowrap">
+          <i class="ri-search-line"></i> <span data-i18n="btn_tracking">화물 추적</span>
+        </a>
+        <a href="index.html#quote" class="inline-flex items-center gap-1.5 text-xs font-bold px-4 py-2.5 rounded-xl bg-orange-600 text-white hover:bg-orange-700 transition-all shadow-md shadow-orange-600/20 whitespace-nowrap">
+          <span data-i18n="btn_quote">견적 요청</span> <i class="ri-arrow-right-line"></i>
+        </a>
+        <!-- 관리자 버튼 영역 -->
+        <div id="adminContainer" class="relative group py-2">
+          <a id="adminBtn" href="login/login.html" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-2.5 rounded-xl bg-slate-900 text-white hover:bg-slate-800 transition-all shadow-md whitespace-nowrap">
+            <i class="ri-user-settings-line"></i> <span data-i18n="btn_admin">Admin</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 본문 영역 -->
+  <main class="py-12 sm:py-16 max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 w-full flex-1">
+    <div class="mb-8 border-b border-slate-200 pb-6">
+      <div class="flex items-center gap-2 text-xs font-semibold text-slate-500 mb-3">
+        <a href="index.html" class="hover:text-orange-600" data-i18n="breadcrumb_home">홈</a>
+        <i class="ri-arrow-right-s-line"></i>
+        <span class="text-orange-600 font-bold" data-i18n="term_breadcrumb">터미널 정보</span>
+      </div>
+      <div class="flex items-center gap-2 mb-2">
+        <span class="w-2 h-2 rounded-full bg-orange-600"></span>
+        <span class="text-xs font-bold text-orange-600 uppercase tracking-widest">T E R M I N A L &nbsp; I N F O R M A T I O N</span>
+      </div>
+      <div>
+        <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight" data-i18n="term_title">터미널 목록 및 조회</h1>
+        <p class="text-sm text-slate-600 mt-2" data-i18n="term_subtitle">항만·보세구역 터미널의 장치장코드와 터미널공지, 컨테이너 NO., 작업스케줄 조회 페이지로 바로 이동하세요.</p>
+      </div>
+    </div>
+
+    <!-- 지역 필터 & 검색 영역 -->
+    <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm mb-6">
+      <div class="flex flex-wrap items-center gap-2 mb-4" id="regionTabs">
+        <button type="button" data-region="" class="region-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-orange-600 text-white shadow-sm transition-all" data-i18n="tab_all">전체</button>
+        <button type="button" data-region="부산 신항" class="region-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-orange-50/70 text-slate-700 border border-orange-200/70 hover:bg-orange-100 transition-all" data-i18n="tab_busan_new">부산 신항</button>
+        <button type="button" data-region="부산 북항" class="region-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-orange-50/70 text-slate-700 border border-orange-200/70 hover:bg-orange-100 transition-all" data-i18n="tab_busan_north">부산 북항</button>
+        <button type="button" data-region="인천" class="region-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-orange-50/70 text-slate-700 border border-orange-200/70 hover:bg-orange-100 transition-all" data-i18n="tab_incheon">인천</button>
+        <button type="button" data-region="평택" class="region-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-orange-50/70 text-slate-700 border border-orange-200/70 hover:bg-orange-100 transition-all" data-i18n="tab_pyeongtaek">평택</button>
+        <button type="button" data-region="광양" class="region-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-orange-50/70 text-slate-700 border border-orange-200/70 hover:bg-orange-100 transition-all" data-i18n="tab_gwangyang">광양</button>
+        <button type="button" data-region="울산" class="region-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-orange-50/70 text-slate-700 border border-orange-200/70 hover:bg-orange-100 transition-all" data-i18n="tab_ulsan">울산</button>
+        <button type="button" data-region="군산" class="region-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-orange-50/70 text-slate-700 border border-orange-200/70 hover:bg-orange-100 transition-all" data-i18n="tab_gunsan">군산</button>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+        <div class="relative flex-1 max-w-md">
+          <i class="ri-search-line absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+          <input type="text" id="searchInput" data-i18n-placeholder="term_search_placeholder" placeholder="터미널명, 코드명, 장치장코드, 지역 검색..." class="w-full pl-10 pr-4 py-2.5 text-sm rounded-xl border border-slate-200 focus:outline-none focus:border-orange-500 bg-slate-50 focus:bg-white transition-all" />
+        </div>
+        <div class="text-xs font-semibold text-slate-500" id="resultCount">총 0개 터미널</div>
+      </div>
+    </div>
+
+    <!-- 터미널 목록 테이블 -->
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse term-table text-xs sm:text-sm">
+          <thead>
+            <tr class="bg-orange-50 text-slate-800 border-b border-orange-200/80">
+              <th class="py-3.5 px-4 font-bold" data-i18n="th_region">지역</th>
+              <th class="py-3.5 px-4 font-bold" data-i18n="th_type">TYPE</th>
+              <th class="py-3.5 px-4 font-bold" data-i18n="th_code">코드명</th>
+              <th class="py-3.5 px-4 font-bold" data-i18n="th_name">터미널명</th>
+              <th class="py-3.5 px-4 font-bold" data-i18n="th_bond">장치장코드</th>
+              <th class="py-3.5 px-4 font-bold text-center" data-i18n="th_notice">터미널공지</th>
+              <th class="py-3.5 px-4 font-bold text-center" data-i18n="th_container">컨테이너 NO.</th>
+              <th class="py-3.5 px-4 font-bold text-center" data-i18n="th_schedule">작업스케줄</th>
+            </tr>
+          </thead>
+          <tbody id="terminalTableBody" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white text-slate-500 text-xs py-16 border-t border-slate-200">
+    <div class="max-w-7xl mx-auto px-12 sm:px-16 lg:px-20">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12 items-start">
+        <div>
+          <div class="flex items-center gap-2.5 text-slate-900 font-black text-lg mb-2">
+            <img src="logo/logo.png" alt="FUTURE GLS 로고" class="h-20 w-auto object-contain">
+          </div>
+          <p class="leading-relaxed text-slate-500" data-i18n="footer_desc">
+            글로벌 물류의 새로운 기준, FUTURE GLS.
+            고객의 <br>비즈니스 가치를 전 세계로 안전하게 전달합니다.
+          </p>
+        </div>
+        <div>
+          <h4 class="text-slate-900 font-bold mb-4 text-sm" data-i18n="footer_col1_title">주요 서비스</h4>
+          <ul class="space-y-2.5">
+            <li><a href="ocean.html" class="hover:text-orange-600 transition-colors" data-i18n="footer_s1">해상 운송 (FCL/LCL)</a></li>
+            <li><a href="air.html" class="hover:text-orange-600 transition-colors" data-i18n="footer_s2">항공 화물 운송</a></li>
+            <li><a href="customs.html" class="hover:text-orange-600 transition-colors" data-i18n="footer_s3">수출입 통관 대행</a></li>
+            <li><a href="board.html" class="hover:text-orange-600 transition-colors" data-i18n="footer_s4">업계 소식</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-slate-900 font-bold mb-4 text-sm" data-i18n="footer_col2_title">고객 센터</h4>
+          <p class="mb-1.5" data-i18n="footer_tel">전화: 02-712-0410(Rep)</p>
+          <p class="mb-1.5" data-i18n="footer_fax">팩스: 02-712-0411</p>
+          <p class="mb-1.5" data-i18n="footer_email">이메일: future@futuregls.com</p>
+          <p data-i18n="footer_hours">운영시간: 평일 09:00 - 18:00</p>
+        </div>
+        <div>
+          <h4 class="text-slate-900 font-bold mb-4 text-sm" data-i18n="footer_col3_title">본사 위치</h4>
+          <p class="leading-relaxed" data-i18n="footer_addr">
+            서울시 강남구 테헤란로 64길 13, 9층<br> (대치동, 풍림아이원레몬) <br>
+            사업자등록번호: 105-87-87676 | 대표이사: 정주만
+          </p>
+        </div>
+      </div>
+      <div class="pt-8 border-t border-slate-100 text-center text-slate-400">
+        <p>&copy; 2026 FUTURE GLS Co., Ltd. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const TERMINALS = [
+      {
+        regionKey: "reg_busan_new",
+        regionGroup: "부산 신항",
+        typeKey: "type_container",
+        code: "DGT",
+        nameKey: "tml_dgt",
+        bondCode: "03077135",
+        noticeUrl: "https://www.dgtbusan.com/DGT/community/homeNotice",
+        containerUrl: "https://www.dgtbusan.com/DGT/esvc/cntr/cntrInfo",
+        scheduleUrl: "https://www.dgtbusan.com/DGT/esvc/vessel/berthScheduleT"
+      },
+      {
+        regionKey: "reg_busan_new",
+        regionGroup: "부산 신항",
+        typeKey: "type_container",
+        code: "PNIT",
+        nameKey: "tml_pnit",
+        bondCode: "03077013",
+        noticeUrl: "https://www.pnitl.com/homepage/webpage/",
+        containerUrl: "https://www.pnitl.com/infoservice/cntr/cntrSearchList.jsp",
+        scheduleUrl: "https://www.pnitl.com/infoservice/vessel/vslScheduleList.jsp"
+      },
+      {
+        regionKey: "reg_busan_new",
+        regionGroup: "부산 신항",
+        typeKey: "type_multipurpose",
+        code: "BNMT",
+        nameKey: "tml_bnmt",
+        bondCode: "03077003",
+        noticeUrl: "http://www.bnmt.co.kr/",
+        containerUrl: "http://www.bnmt.co.kr/ebiz/?code=0202",
+        scheduleUrl: "http://www.bnmt.co.kr/ebiz/?code=0101"
+      },
+      {
+        regionKey: "reg_busan_new",
+        regionGroup: "부산 신항",
+        typeKey: "type_container",
+        code: "PNC",
+        nameKey: "tml_pnc",
+        bondCode: "03077102",
+        noticeUrl: "https://svc.pncport.com/info/CMS/Board/Board.do?mCode=MN093",
+        containerUrl: "https://svc.pncport.com/info/CMS/Container/Info.pnc?mCode=MN002",
+        scheduleUrl: "https://svc.pncport.com/info/CMS/Ship/Info.pnc?mCode=MN014"
+      },
+      {
+        regionKey: "reg_busan_new",
+        regionGroup: "부산 신항",
+        typeKey: "type_container",
+        code: "BCT",
+        nameKey: "tml_bct",
+        bondCode: "03077126",
+        noticeUrl: "https://info.bct2-4.com/infoservice/index.html",
+        containerUrl: "https://info.bct2-4.com/infoservice/index.html",
+        scheduleUrl: "https://info.bct2-4.com/infoservice/index.html"
+      },
+      {
+        regionKey: "reg_busan_new",
+        regionGroup: "부산 신항",
+        typeKey: "type_container",
+        code: "BNCT",
+        nameKey: "tml_bnct",
+        bondCode: "03077026",
+        noticeUrl: "https://www.bnctkorea.com/board/notice",
+        containerUrl: "https://info.bnctkorea.com/esvc/cntr/cntrSrch",
+        scheduleUrl: "https://info.bnctkorea.com/esvc/vessel/berthScheduleT"
+      },
+      {
+        regionKey: "reg_busan_new",
+        regionGroup: "부산 신항",
+        typeKey: "type_container",
+        code: "HJNC",
+        nameKey: "tml_hjnc",
+        bondCode: "03077006",
+        noticeUrl: "https://www.hjnc.co.kr/esvc/board/notice",
+        containerUrl: "https://www.hjnc.co.kr/esvc/cntr/info",
+        scheduleUrl: "https://www.hjnc.co.kr/esvc/vessel/berthScheduleT"
+      },
+      {
+        regionKey: "reg_busan_new",
+        regionGroup: "부산 신항",
+        typeKey: "type_container",
+        code: "HPNT",
+        nameKey: "tml_hpnt",
+        bondCode: "03077011",
+        noticeUrl: "https://www.hpnt.co.kr/homepage/webpage/cust_noti.jsp?BID=noti_hpnt",
+        containerUrl: "https://www.hpnt.co.kr/infoservice/cntr/cntrSearchList.jsp",
+        scheduleUrl: "https://www.hpnt.co.kr/infoservice/vessel/vslScheduleList.jsp"
+      },
+      {
+        regionKey: "reg_busan_north",
+        regionGroup: "부산 북항",
+        typeKey: "type_container",
+        code: "BPTC",
+        nameKey: "tml_bptc_gamman",
+        bondCode: "03012226",
+        noticeUrl: "https://www.bptc.co.kr/kor/CMS/Board/Board.do?mCode=MN032",
+        containerUrl: "https://info.bptc.co.kr/content/cg/frame/cntr_frame_cg_kr.jsp?p_id=CONT_CN_KR&snb_num=1&snb_div=service",
+        scheduleUrl: "https://info.bptc.co.kr/content/sw/frame/berth_status_text_frame_sw_kr.jsp?p_id=BETX_SH_KR&snb_num=1&snb_div=service"
+      },
+      {
+        regionKey: "reg_busan_north",
+        regionGroup: "부산 북항",
+        typeKey: "type_container",
+        code: "BPTC",
+        nameKey: "tml_bptc_sinseondae",
+        bondCode: "03077016",
+        noticeUrl: "https://www.bptc.co.kr/kor/CMS/Board/Board.do?mCode=MN032",
+        containerUrl: "https://info.bptc.co.kr/content/cg/frame/cntr_frame_cg_kr.jsp?p_id=CONT_CN_KR&snb_num=1&snb_div=service",
+        scheduleUrl: "https://info.bptc.co.kr/content/sw/frame/berth_status_text_frame_sw_kr.jsp?p_id=BETX_SH_KR&snb_num=1&snb_div=service"
+      },
+      {
+        regionKey: "reg_busan_north",
+        regionGroup: "부산 북항",
+        typeKey: "type_container",
+        code: "HGCT",
+        nameKey: "tml_hgct",
+        bondCode: "03012010",
+        noticeUrl: "https://custom.hktl.com/jsp/T01/sunsuk.jsp",
+        containerUrl: "https://custom.hktl.com/jsp/T04/dataio_copino.jsp",
+        scheduleUrl: "https://custom.hktl.com/jsp/T01/sunsuk.jsp"
+      },
+      {
+        regionKey: "reg_busan_north",
+        regionGroup: "부산 북항",
+        typeKey: "type_bonded",
+        code: "TOC",
+        nameKey: "tml_toc",
+        bondCode: "03012343",
+        noticeUrl: "https://e-iway.com/",
+        containerUrl: "https://e-iway.com/",
+        scheduleUrl: "https://e-iway.com/"
+      },
+      {
+        regionKey: "reg_incheon_gyeongin",
+        regionGroup: "인천",
+        typeKey: "type_container",
+        code: "HSIT",
+        nameKey: "tml_hsit",
+        bondCode: "02006024",
+        noticeUrl: "http://www.smlgi.co.kr/SUPPORT/supp01",
+        containerUrl: "http://146.56.38.35:8080/cntr",
+        scheduleUrl: "http://www.smlgi.co.kr/index"
+      },
+      {
+        regionKey: "reg_incheon",
+        regionGroup: "인천",
+        typeKey: "type_container",
+        code: "HJIT",
+        nameKey: "tml_hjit",
+        bondCode: "02012016",
+        noticeUrl: "https://www.hjit.co.kr/kor/Board.do?mCode=MN0021",
+        containerUrl: "https://esvc2.hjit.co.kr/HJIT/esvc/cntr/cntrLoc",
+        scheduleUrl: "https://esvc2.hjit.co.kr/HJIT/esvc/vessel/berthScheduleT"
+      },
+      {
+        regionKey: "reg_incheon",
+        regionGroup: "인천",
+        typeKey: "type_container",
+        code: "SNCT",
+        nameKey: "tml_snct",
+        bondCode: "02012014",
+        noticeUrl: "https://snct.sun-kwang.co.kr/infoservice/webpage/bbs/index.jsp?BID=SNCT_INFONEWS",
+        containerUrl: "https://snct.sun-kwang.co.kr/infoservice/webpage/opt/ContainerInfo.jsp",
+        scheduleUrl: "https://snct.sun-kwang.co.kr/infoservice/webpage/vessel/vslScheduleText.jsp"
+      },
+      {
+        regionKey: "reg_incheon_old",
+        regionGroup: "인천",
+        typeKey: "type_container",
+        code: "E1CT",
+        nameKey: "tml_e1ct",
+        bondCode: "02012007",
+        noticeUrl: "https://www.e1ct.co.kr/community/notice",
+        containerUrl: "https://www.e1ct.co.kr/info/cntrInfo/details",
+        scheduleUrl: "https://www.e1ct.co.kr/info/terminal/berthText"
+      },
+      {
+        regionKey: "reg_incheon_old",
+        regionGroup: "인천",
+        typeKey: "type_container",
+        code: "ICT",
+        nameKey: "tml_ict",
+        bondCode: "02077002",
+        noticeUrl: "https://www.psa-ict.co.kr/Notice/00",
+        containerUrl: "https://service.psa-ict.co.kr/",
+        scheduleUrl: "https://service.psa-ict.co.kr/"
+      },
+      {
+        regionKey: "reg_incheon_old",
+        regionGroup: "인천",
+        typeKey: "type_passenger",
+        code: "IFT",
+        nameKey: "tml_ift",
+        bondCode: "02012018",
+        noticeUrl: "http://www.icferry.or.kr/article/list.do?menuKey=965&boardKey=8",
+        containerUrl: "http://www.icferry.or.kr/realp2mis/realP2misList.do?menuKey=18",
+        scheduleUrl: "http://www.icferry.or.kr/realp2mis/realP2misList.do?menuKey=18"
+      },
+      {
+        regionKey: "reg_pyeongtaek",
+        regionGroup: "평택",
+        typeKey: "type_container",
+        code: "PNCT",
+        nameKey: "tml_pnct",
+        bondCode: "01612002",
+        noticeUrl: "http://www.pnct.co.kr/homepage/page/cust_notice.jsp",
+        containerUrl: "http://www.pnct.co.kr/infoservice/index.html",
+        scheduleUrl: "http://www.pnct.co.kr/infoservice/index.html"
+      },
+      {
+        regionKey: "reg_pyeongtaek",
+        regionGroup: "평택",
+        typeKey: "type_container",
+        code: "PCTC",
+        nameKey: "tml_pctc",
+        bondCode: "01612033",
+        noticeUrl: "https://www.pctc21.com/board/notice",
+        containerUrl: "https://www.pctc21.com/esvc/membership/login",
+        scheduleUrl: "https://www.pctc21.com/esvc/membership/login"
+      },
+      {
+        regionKey: "reg_gunsan",
+        regionGroup: "군산",
+        typeKey: "type_container",
+        code: "IGCT",
+        nameKey: "tml_igct",
+        bondCode: "08012025",
+        noticeUrl: "http://www.igct.co.kr/?m=E&s=1",
+        containerUrl: "http://www.igct.co.kr/",
+        scheduleUrl: "http://www.igct.co.kr/"
+      },
+      {
+        regionKey: "reg_gwangyang",
+        regionGroup: "광양",
+        typeKey: "type_container",
+        code: "GWCT",
+        nameKey: "tml_gwct",
+        bondCode: "06277057",
+        noticeUrl: "http://www.gwct.co.kr/",
+        containerUrl: "http://www.gwct.co.kr/sub/sub_A1",
+        scheduleUrl: "http://www.gwct.co.kr/sub/sub_B2"
+      },
+      {
+        regionKey: "reg_gwangyang",
+        regionGroup: "광양",
+        typeKey: "type_container",
+        code: "KIT",
+        nameKey: "tml_kit",
+        bondCode: "06277033",
+        noticeUrl: "https://www.kitl.com/board/list.kitl?boardId=BBS_0000001&menuCd=DOM_000000106001000000&contentsSid=2",
+        containerUrl: "https://info.kitl.com/jsp/T04/dataio_cntr.jsp",
+        scheduleUrl: "https://info.kitl.com/jsp/T01/sunsuk.jsp"
+      },
+      {
+        regionKey: "reg_ulsan_new",
+        regionGroup: "울산",
+        typeKey: "type_container",
+        code: "UNCT",
+        nameKey: "tml_unct",
+        bondCode: "11012005",
+        noticeUrl: "http://www.unct.co.kr/#/customer/notice",
+        containerUrl: "http://www.unct.co.kr/eservice/#/ES030_100",
+        scheduleUrl: "http://www.unct.co.kr/eservice/#/ES010_100"
+      },
+      {
+        regionKey: "reg_ulsan_old",
+        regionGroup: "울산",
+        typeKey: "type_container",
+        code: "JUCT",
+        nameKey: "tml_juct",
+        bondCode: "11012030",
+        noticeUrl: "https://www.juct.co.kr/Web-App/TBoard/LstBoardDoc.asp?GrpID=30",
+        containerUrl: "https://www.juct.co.kr/Service/03.asp?ui=8",
+        scheduleUrl: "https://www.juct.co.kr/Service/01.asp?ui=4"
+      }
+    ];
+
+    const termTranslations = {
+      ko: {
+        tab_all: "전체",
+        tab_busan_new: "부산 신항",
+        tab_busan_north: "부산 북항",
+        tab_incheon: "인천",
+        tab_pyeongtaek: "평택",
+        tab_gwangyang: "광양",
+        tab_ulsan: "울산",
+        tab_gunsan: "군산",
+        term_search_placeholder: "터미널명, 코드명, 장치장코드, 지역 검색...",
+        term_count_prefix: "총 ",
+        term_count_suffix: "개 터미널",
+        term_empty: "조건에 맞는 터미널 정보가 없습니다.",
+        th_region: "지역",
+        th_type: "TYPE",
+        th_code: "코드명",
+        th_name: "터미널명",
+        th_bond: "장치장코드",
+        th_notice: "터미널공지",
+        th_container: "컨테이너 NO.",
+        th_schedule: "작업스케줄",
+        btn_lookup: "조회",
+        reg_busan_new: "부산 신항",
+        reg_busan_north: "부산 북항",
+        reg_incheon: "인천",
+        reg_incheon_gyeongin: "인천 경인",
+        reg_incheon_old: "인천 구항",
+        reg_pyeongtaek: "평택",
+        reg_gunsan: "군산",
+        reg_gwangyang: "광양",
+        reg_ulsan_new: "울산 신항",
+        reg_ulsan_old: "울산 구항",
+        type_container: "컨테이너",
+        type_multipurpose: "다목적",
+        type_bonded: "보세창고",
+        type_passenger: "여객/부두",
+        tml_dgt: "동원글로벌터미널",
+        tml_pnit: "부산신항국제터미널",
+        tml_bnmt: "부산신항다목적터미널",
+        tml_pnc: "부산신항만 주식회사",
+        tml_bct: "부산컨테이너터미널",
+        tml_bnct: "비엔씨티",
+        tml_hjnc: "한진부산컨테이너터미널",
+        tml_hpnt: "현대부산신항만",
+        tml_bptc_gamman: "부산항터미널(감만)",
+        tml_bptc_sinseondae: "부산항터미널(신선대)",
+        tml_hgct: "신감만 한국허치슨(주)",
+        tml_toc: "인터지스 7부두 보세창고",
+        tml_hsit: "SM상선 경인터미널",
+        tml_hjit: "한진인천컨테이너터미널",
+        tml_snct: "선광신컨테이너터미널",
+        tml_e1ct: "E1 컨테이너터미널",
+        tml_ict: "PSA 인천 컨테이너터미널",
+        tml_ift: "인천 국제여객터미널",
+        tml_pnct: "평택동방아이포트",
+        tml_pctc: "평택컨테이너터미널",
+        tml_igct: "군산 컨테이너터미널",
+        tml_gwct: "광양서부 컨테이너터미널",
+        tml_kit: "한국국제터미널(허치슨)",
+        tml_unct: "유엔씨티",
+        tml_juct: "정일울산 컨테이너터미널"
+      },
+      en: {
+        tab_all: "All",
+        tab_busan_new: "Busan New Port",
+        tab_busan_north: "Busan North Port",
+        tab_incheon: "Incheon",
+        tab_pyeongtaek: "Pyeongtaek",
+        tab_gwangyang: "Gwangyang",
+        tab_ulsan: "Ulsan",
+        tab_gunsan: "Gunsan",
+        term_search_placeholder: "Search terminal name, code, bonded code, region...",
+        term_count_prefix: "Total ",
+        term_count_suffix: " terminals",
+        term_empty: "No matching terminals found.",
+        th_region: "Region",
+        th_type: "TYPE",
+        th_code: "Code",
+        th_name: "Terminal Name",
+        th_bond: "Bonded Code",
+        th_notice: "Notice",
+        th_container: "Container NO.",
+        th_schedule: "Work Schedule",
+        btn_lookup: "Lookup",
+        reg_busan_new: "Busan New Port",
+        reg_busan_north: "Busan North Port",
+        reg_incheon: "Incheon",
+        reg_incheon_gyeongin: "Incheon Gyeongin",
+        reg_incheon_old: "Incheon Old Port",
+        reg_pyeongtaek: "Pyeongtaek",
+        reg_gunsan: "Gunsan",
+        reg_gwangyang: "Gwangyang",
+        reg_ulsan_new: "Ulsan New Port",
+        reg_ulsan_old: "Ulsan Old Port",
+        type_container: "Container",
+        type_multipurpose: "Multi-Purpose",
+        type_bonded: "Bonded Warehouse",
+        type_passenger: "Passenger/Pier",
+        tml_dgt: "Dongwon Global Terminal",
+        tml_pnit: "Pusan Newport International Terminal",
+        tml_bnmt: "Busan New Port Multi-Purpose Terminal",
+        tml_pnc: "Pusan Newport Corporation",
+        tml_bct: "Busan Container Terminal",
+        tml_bnct: "Busan New Container Terminal",
+        tml_hjnc: "Hanjin Busan New Port Container Terminal",
+        tml_hpnt: "HMM PSA New Port Terminal",
+        tml_bptc_gamman: "BPTC (Gamman)",
+        tml_bptc_sinseondae: "BPTC (Sinseondae)",
+        tml_hgct: "Hutchison Ports Gamman (HGCT)",
+        tml_toc: "Intergis Pier 7 Bonded Warehouse",
+        tml_hsit: "SM Line Gyeongin Terminal",
+        tml_hjit: "Hanjin Incheon Container Terminal",
+        tml_snct: "Seonkwang New Container Terminal",
+        tml_e1ct: "E1 Container Terminal",
+        tml_ict: "PSA Incheon Container Terminal",
+        tml_ift: "Incheon International Passenger Terminal",
+        tml_pnct: "Pyeongtaek Dongbang I-Port",
+        tml_pctc: "Pyeongtaek Container Terminal",
+        tml_igct: "Gunsan Container Terminal",
+        tml_gwct: "Gwangyang West Container Terminal",
+        tml_kit: "Korea International Terminals (Hutchison)",
+        tml_unct: "Ulsan New Port Container Terminal",
+        tml_juct: "Jeongil Ulsan Container Terminal"
+      },
+      "zh-CN": {
+        tab_all: "全部",
+        tab_busan_new: "釜山新港",
+        tab_busan_north: "釜山北港",
+        tab_incheon: "仁川",
+        tab_pyeongtaek: "平泽",
+        tab_gwangyang: "光阳",
+        tab_ulsan: "蔚山",
+        tab_gunsan: "群山",
+        term_search_placeholder: "搜索码头名称、代码、监管区代码、地区...",
+        term_count_prefix: "共 ",
+        term_count_suffix: " 个码头",
+        term_empty: "没有符合条件的码头信息。",
+        th_region: "地区",
+        th_type: "TYPE",
+        th_code: "代码",
+        th_name: "码头名称",
+        th_bond: "监管区代码",
+        th_notice: "码头公告",
+        th_container: "集装箱号",
+        th_schedule: "作业计划",
+        btn_lookup: "查询",
+        reg_busan_new: "釜山新港",
+        reg_busan_north: "釜山北港",
+        reg_incheon: "仁川",
+        reg_incheon_gyeongin: "仁川京仁",
+        reg_incheon_old: "仁川旧港",
+        reg_pyeongtaek: "平泽",
+        reg_gunsan: "群山",
+        reg_gwangyang: "光阳",
+        reg_ulsan_new: "蔚山新港",
+        reg_ulsan_old: "蔚山旧港",
+        type_container: "集装箱",
+        type_multipurpose: "多用途",
+        type_bonded: "保税仓库",
+        type_passenger: "客运/码头",
+        tml_dgt: "东远全球码头",
+        tml_pnit: "釜山新港国际码头",
+        tml_bnmt: "釜山新港多用途码头",
+        tml_pnc: "釜山新港湾株式会社",
+        tml_bct: "釜山集装箱码头",
+        tml_bnct: "BNCT码头",
+        tml_hjnc: "韩进釜山集装箱码头",
+        tml_hpnt: "现代釜山新港湾",
+        tml_bptc_gamman: "釜山港码头(甘满)",
+        tml_bptc_sinseondae: "釜山港码头( 신선台 )",
+        tml_hgct: "新甘满韩国和记(株)",
+        tml_toc: "Intergis 7号码头保税仓库",
+        tml_hsit: "SM商船京仁码头",
+        tml_hjit: "韩进仁川集装箱码头",
+        tml_snct: "鲜光新集装箱码头",
+        tml_e1ct: "E1 集装箱码头",
+        tml_ict: "PSA 仁川集装箱码头",
+        tml_ift: "仁川国际客运码头",
+        tml_pnct: "平泽东邦I-Port",
+        tml_pctc: "平泽集装箱码头",
+        tml_igct: "群山集装箱码头",
+        tml_gwct: "光阳西部集装箱码头",
+        tml_kit: "韩国国际码头(和记)",
+        tml_unct: "UNCT码头",
+        tml_juct: "正日蔚山集装箱码头"
+      },
+      ja: {
+        tab_all: "全体",
+        tab_busan_new: "釜山新港",
+        tab_busan_north: "釜山北港",
+        tab_incheon: "仁川",
+        tab_pyeongtaek: "平沢",
+        tab_gwangyang: "光陽",
+        tab_ulsan: "蔚山",
+        tab_gunsan: "群山",
+        term_search_placeholder: "ターミナル名、コード、保税蔵置場コード、地域で検索...",
+        term_count_prefix: "全 ",
+        term_count_suffix: " 件のターミナル",
+        term_empty: "条件に一致するターミナル情報がありません。",
+        th_region: "地域",
+        th_type: "TYPE",
+        th_code: "コード名",
+        th_name: "ターミナル名",
+        th_bond: "保税蔵置場コード",
+        th_notice: "ターミナル公告",
+        th_container: "コンテナ NO.",
+        th_schedule: "作業スケジュール",
+        btn_lookup: "照会",
+        reg_busan_new: "釜山新港",
+        reg_busan_north: "釜山北港",
+        reg_incheon: "仁川",
+        reg_incheon_gyeongin: "仁川京仁",
+        reg_incheon_old: "仁川旧港",
+        reg_pyeongtaek: "平沢",
+        reg_gunsan: "群山",
+        reg_gwangyang: "光陽",
+        reg_ulsan_new: "蔚山新港",
+        reg_ulsan_old: "蔚山旧港",
+        type_container: "コンテナ",
+        type_multipurpose: "多目的",
+        type_bonded: "保税倉庫",
+        type_passenger: "旅客/埠頭",
+        tml_dgt: "東遠グローバルターミナル",
+        tml_pnit: "釜山新港国際ターミナル",
+        tml_bnmt: "釜山新港多目的ターミナル",
+        tml_pnc: "釜山新港湾株式会社",
+        tml_bct: "釜山コンテナターミナル",
+        tml_bnct: "BNCTターミナル",
+        tml_hjnc: "韓進釜山コンテナターミナル",
+        tml_hpnt: "現代釜山新港湾",
+        tml_bptc_gamman: "釜山港ターミナル(甘満)",
+        tml_bptc_sinseondae: "釜山港ターミナル( 신선台 )",
+        tml_hgct: "新甘満韓国ハチソン",
+        tml_toc: "インタージス第7埠頭保税倉庫",
+        tml_hsit: "SM商船京仁ターミナル",
+        tml_hjit: "韓進仁川コンテナターミナル",
+        tml_snct: "鮮光新コンテナターミナル",
+        tml_e1ct: "E1 コンテナターミナル",
+        tml_ict: "PSA 仁川コンテナターミナル",
+        tml_ift: "仁川国際旅客ターミナル",
+        tml_pnct: "平沢東邦アイポート",
+        tml_pctc: "平沢コンテナターミナル",
+        tml_igct: "群山コンテナターミナル",
+        tml_gwct: "光陽西部コンテナターミナル",
+        tml_kit: "韓国国際ターミナル(ハチソン)",
+        tml_unct: "UNCTターミナル",
+        tml_juct: "正日蔚山コンテナターミナル"
+      }
+    };
+
+    const i18nData = {
+      en: {
+        cs_center: "Customer Center: 02-712-0410(Rep) | Fax: 02-712-0411 (Weekdays 09:00 - 18:00)",
+        nav_tracking: "Cargo Tracking",
+        nav_exchange: "Exchange Rates",
+        nav_quote: "Get a Quote",
+        menu_ceo: "About Us",
+        menu_air: "Air Freight",
+        menu_ocean: "Ocean Freight",
+        menu_triangle: "Triangle Trade",
+        menu_customs: "Customs",
+        menu_board: "Industry News",
+        btn_tracking: "Cargo Tracking",
+        btn_quote: "Request Quote",
+        btn_admin: "Admin",
+        breadcrumb_home: "Home",
+        term_breadcrumb: "Terminal Info",
+        term_title: "Terminal List & Lookup",
+        term_subtitle: "Filter terminals by port/region and open notice, container no., or work schedule lookups.",
+        footer_desc: "New standard in global logistics, FUTURE GLS.<br>Safely delivering your business value worldwide.",
+        footer_col1_title: "Key Services",
+        footer_s1: "Ocean Freight (FCL/LCL)",
+        footer_s2: "Air Freight",
+        footer_s3: "Customs Clearance Agency",
+        footer_s4: "Industry News",
+        footer_col2_title: "Customer Center",
+        footer_tel: "Tel: 02-712-0410(Rep)",
+        footer_fax: "Fax: 02-712-0411",
+        footer_email: "Email: future@futuregls.com",
+        footer_hours: "Hours: Weekdays 09:00 - 18:00",
+        footer_col3_title: "Head Office",
+        footer_addr: "9th Floor, 13 Teheran-ro 64-gil, Gangnam-gu, Seoul, Korea<br>Business Registration No.: 105-87-87676 <br> CEO: Juman Jung"
+      },
+      "zh-CN": {
+        cs_center: "客服中心：02-712-0410(Rep) | 传真：02-712-0411 (工作日 09:00 - 18:00)",
+        nav_tracking: "货物追踪",
+        nav_exchange: "汇率查询",
+        nav_quote: "报价申请",
+        menu_ceo: "公司介绍",
+        menu_air: "航空运输",
+        menu_ocean: "海上运输",
+        menu_triangle: "三角贸易",
+        menu_customs: "清关业务",
+        menu_board: "行业动态",
+        btn_tracking: "货物追踪",
+        btn_quote: "报价申请",
+        btn_admin: "Admin",
+        breadcrumb_home: "首页",
+        term_breadcrumb: "码头信息",
+        term_title: "码头列表与查询",
+        term_subtitle: "按地区筛选码头，快速跳转查看码头公告、集装箱号及作业计划。",
+        footer_desc: "全球物流新标准，FUTURE GLS。<br>将您的商业价值安全送达全球。",
+        footer_col1_title: "主要服务",
+        footer_s1: "海运服务 (FCL/LCL)",
+        footer_s2: "空运服务",
+        footer_s3: "进出口报关代理",
+        footer_s4: "行业动态",
+        footer_col2_title: "客服中心",
+        footer_tel: "电话：02-712-0410(Rep)",
+        footer_fax: "传真：02-712-0411",
+        footer_email: "电子邮箱：future@futuregls.com",
+        footer_hours: "营业时间：工作日 09:00 - 18:00",
+        footer_col3_title: "总部地址",
+        footer_addr: "首尔特别市江南区德黑兰路64街13号9楼 (大峙洞、枫林I-One Lemon)<br>企业注册号: 105-87-87676  <br>代表理事: 郑周满"
+      },
+      ja: {
+        cs_center: "カスタマーセンター：02-712-0410(Rep) | FAX：02-712-0411 (平日 09:00 - 18:00)",
+        nav_tracking: "貨物追跡",
+        nav_exchange: "為替照会",
+        nav_quote: "お見積り",
+        menu_ceo: "会社紹介",
+        menu_air: "航空輸送",
+        menu_ocean: "海上輸送",
+        menu_triangle: "三国間輸送",
+        menu_customs: "通関業務",
+        menu_board: "業界ニュース",
+        btn_tracking: "貨物追跡",
+        btn_quote: "お見積り",
+        btn_admin: "Admin",
+        breadcrumb_home: "ホーム",
+        term_breadcrumb: "ターミナル情報",
+        term_title: "ターミナル一覧・照会",
+        term_subtitle: "地域別にターミナルを検索し、公告・コンテナ番号・作業スケジュール照会へ移動できます。",
+        footer_desc: "グローバル物流の新しい基準、FUTURE GLS。<br>お客様のビジネス価値を世界中へ安全にお届けします。",
+        footer_col1_title: "主なサービス",
+        footer_s1: "海上輸送 (FCL/LCL)",
+        footer_s2: "航空貨物輸送",
+        footer_s3: "輸出入通関代行",
+        footer_s4: "業界ニュース",
+        footer_col2_title: "カスタマーセンター",
+        footer_tel: "電話：02-712-0410(Rep)",
+        footer_fax: "ファックス：02-712-0411",
+        footer_email: "メール：future@futuregls.com",
+        footer_hours: "営業時間：平日 09:00 - 18:00",
+        footer_col3_title: "本社所在地",
+        footer_addr: "ソウル市江南区テヘラン路64キル13、9階 (大峙洞、豊林アイワンレモン)<br>事業者登録番号：105-87-87676 | 代表取締役：チョン・ジュマン"
+      }
+    };
+
+    let selectedRegion = "";
+    let searchKeyword = "";
+    const originalTextCache = new Map();
+
+    function getCurrentLang() {
+      const lang = localStorage.getItem('site_lang') || 'ko';
+      return termTranslations[lang] ? lang : 'ko';
+    }
+
+    function getTermText(key) {
+      const lang = getCurrentLang();
+      return (termTranslations[lang] && termTranslations[lang][key]) || termTranslations.ko[key] || key;
+    }
+
+    function renderTerminals() {
+      const tbody = document.getElementById("terminalTableBody");
+      const countEl = document.getElementById("resultCount");
+      const kw = searchKeyword.trim().toLowerCase();
+
+      const filtered = TERMINALS.filter(item => {
+        const matchRegion = !selectedRegion || item.regionGroup === selectedRegion;
+        const translatedRegion = getTermText(item.regionKey).toLowerCase();
+        const translatedType = getTermText(item.typeKey).toLowerCase();
+        const translatedName = getTermText(item.nameKey).toLowerCase();
+
+        const matchKw = !kw ||
+          item.regionGroup.toLowerCase().includes(kw) ||
+          translatedRegion.includes(kw) ||
+          translatedType.includes(kw) ||
+          item.code.toLowerCase().includes(kw) ||
+          translatedName.includes(kw) ||
+          item.bondCode.toLowerCase().includes(kw);
+        return matchRegion && matchKw;
+      });
+
+      countEl.textContent = `${getTermText("term_count_prefix")}${filtered.length}${getTermText("term_count_suffix")}`;
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="8" class="py-12 text-center text-slate-400">${getTermText("term_empty")}</td>
+          </tr>
+        `;
+        return;
+      }
+
+      const lookupLabel = getTermText("btn_lookup");
+
+      tbody.innerHTML = filtered.map(item => `
+        <tr class="hover:bg-amber-50/40 transition-colors">
+          <td class="py-3.5 px-4 font-semibold text-slate-700">${getTermText(item.regionKey)}</td>
+          <td class="py-3.5 px-4">
+            <span class="inline-block px-2.5 py-1 rounded-md text-xs font-bold bg-sky-50 text-sky-700 border border-sky-200/80">${getTermText(item.typeKey)}</span>
+          </td>
+          <td class="py-3.5 px-4 font-extrabold text-orange-600">${item.code}</td>
+          <td class="py-3.5 px-4 font-bold text-slate-900">${getTermText(item.nameKey)}</td>
+          <td class="py-3.5 px-4 font-mono text-xs text-slate-600">${item.bondCode}</td>
+          <td class="py-3.5 px-4 text-center">
+            <a href="${item.noticeUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold bg-orange-50 text-orange-700 border border-orange-200 hover:bg-orange-600 hover:text-white hover:border-orange-600 transition-all">
+              ${lookupLabel} <i class="ri-external-link-line"></i>
+            </a>
+          </td>
+          <td class="py-3.5 px-4 text-center">
+            <a href="${item.containerUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-50 text-sky-700 border border-sky-200 hover:bg-sky-600 hover:text-white hover:border-sky-600 transition-all">
+              ${lookupLabel} <i class="ri-external-link-line"></i>
+            </a>
+          </td>
+          <td class="py-3.5 px-4 text-center">
+            <a href="${item.scheduleUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-500 hover:text-white hover:border-amber-500 transition-all">
+              ${lookupLabel} <i class="ri-external-link-line"></i>
+            </a>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function updateRegionTabStyles() {
+      document.querySelectorAll(".region-tab").forEach(b => {
+        const isActive = (b.getAttribute("data-region") || "") === selectedRegion;
+        b.className = isActive
+          ? "region-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-orange-600 text-white shadow-sm transition-all"
+          : "region-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-orange-50/70 text-slate-700 border border-orange-200/70 hover:bg-orange-100 transition-all";
+      });
+    }
+
+    document.querySelectorAll(".region-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        selectedRegion = btn.getAttribute("data-region") || "";
+        updateRegionTabStyles();
+        renderTerminals();
+      });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", e => {
+      searchKeyword = e.target.value;
+      renderTerminals();
+    });
+
+    function applyTerminalTranslations(lang) {
+      const dict = termTranslations[lang] || termTranslations.ko;
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (dict[key]) el.placeholder = dict[key];
+      });
+      renderTerminals();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const isLoggedIn = localStorage.getItem('isAdminLoggedIn');
+      const adminContainer = document.getElementById('adminContainer');
+
+      if (adminContainer) {
+        if (isLoggedIn === 'true') {
+          adminContainer.innerHTML = `
+            <div class="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold text-slate-800 bg-white px-3.5 py-2.5 rounded-xl border border-slate-200 shadow-sm shrink-0 cursor-pointer select-none">
+              <i class="ri-user-star-line text-orange-600"></i> Admin(FUTURE)
+            </div>
+            <div class="hidden group-hover:block absolute right-0 top-full w-28 bg-white rounded-xl shadow-xl border border-slate-100 py-1.5 z-50 text-xs font-bold text-slate-700">
+              <a href="javascript:void(0);" onclick="localStorage.removeItem('isAdminLoggedIn'); location.reload();" class="block px-4 py-2 hover:bg-slate-50 hover:text-red-600 text-center">로그아웃</a>
+            </div>
+          `;
+        } else {
+          adminContainer.innerHTML = `
+            <a href="login/login.html" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-2.5 rounded-xl bg-slate-900 text-white hover:bg-slate-800 transition-all shadow-md whitespace-nowrap">
+              <i class="ri-user-settings-line"></i> <span data-i18n="btn_admin">Admin</span>
+            </a>
+            <div class="hidden group-hover:block absolute right-0 top-full w-28 bg-white rounded-xl shadow-xl border border-slate-100 py-1.5 z-50 text-xs font-bold text-slate-700">
+              <a href="login/login.html" class="block px-4 py-2 hover:bg-slate-50 hover:text-orange-600 text-center">로그인</a>
+            </div>
+          `;
+        }
+      }
+
+      document.querySelectorAll('[data-i18n]').forEach(el => originalTextCache.set(el, el.innerHTML));
+      const savedLang = localStorage.getItem('site_lang') || 'ko';
+      if (savedLang !== 'ko') {
+        const map = { 'en': 'ENG', 'zh-CN': 'CHN', 'ja': 'JPN' };
+        applyCustomLanguage(savedLang, map[savedLang] || 'KOR');
+      } else {
+        applyTerminalTranslations('ko');
+      }
+      setTimeout(() => document.body.classList.add('translated'), 100);
+    });
+
+    function toggleLangMenu(e) {
+      e.stopPropagation();
+      document.getElementById('langDropdown').classList.toggle('hidden');
+    }
+
+    window.addEventListener('click', () => {
+      const dropdown = document.getElementById('langDropdown');
+      if (dropdown) dropdown.classList.add('hidden');
+    });
+
+    function changeLanguage(langCode, labelText) {
+      localStorage.setItem('site_lang', langCode);
+      document.documentElement.setAttribute('lang', langCode);
+      document.getElementById('langBtnText').innerText = labelText;
+      applyCustomLanguage(langCode, labelText);
+      document.getElementById('langDropdown').classList.add('hidden');
+    }
+
+    function applyCustomLanguage(lang, labelText = 'KOR') {
+      document.getElementById('langBtnText').innerText = labelText;
+      if (lang === 'ko') {
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          if (originalTextCache.has(el)) el.innerHTML = originalTextCache.get(el);
+        });
+        applyTerminalTranslations('ko');
+        return;
+      }
+      const dict = i18nData[lang];
+      if (dict) {
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key]) el.innerHTML = dict[key];
+        });
+      }
+      applyTerminalTranslations(lang);
+    }
+  </script>
+</body>
+</html>
