@@ -12,7 +12,7 @@
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard.css" />
   <style>
     body {
-      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, "Noto Sans KR", sans-serif;
+      font-family: 'Pretard', -apple-system, BlinkMacSystemFont, "Noto Sans KR", sans-serif;
       background-color: #f8fafc;
       color: #1e293b;
     }
@@ -325,6 +325,13 @@
     .stack-val {
       font-weight: 700;
       font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .over-size {
+      color: #cf1322;
+      font-weight: 700;
+      font-size: 12px;
       line-height: 1.7;
     }
 
@@ -981,30 +988,38 @@
       return Math.max(fitNormal, fitRotated);
     }
 
-    function calcContainerNeed(spec, wMm, dMm, hMm, weightKg, qty, totalCbm) {
+    function calcContainerNeed(spec, wMm, dMm, hMm, weightKg, qty) {
       const floorCap = calcFloorMaxCount(spec.length, spec.width, wMm, dMm);
       const weightCap = weightKg > 0 ? Math.floor(spec.payload / weightKg) : Infinity;
 
-      let raw1, raw2;
-
+      // 화물 높이가 컨테이너 높이를 초과하거나 바닥 치수가 컨테이너에 들어가지 않는 경우
       if (hMm > spec.height || floorCap === 0) {
-        const byVol = totalCbm / spec.cubic;
-        const byWeight = (weightKg * qty) / spec.payload;
-        raw1 = Math.max(byVol, byWeight);
-        raw2 = Math.max(byVol / 2, byWeight);
-      } else {
-        const cap1Tier = Math.min(floorCap, weightCap);
-        const canStack2 = hMm * 2 <= spec.height;
-        const cap2Tier = Math.min(canStack2 ? floorCap * 2 : floorCap, weightCap);
-
-        raw1 = cap1Tier > 0 ? qty / cap1Tier : 0;
-        raw2 = cap2Tier > 0 ? qty / cap2Tier : 0;
+        return {
+          exceeded: true,
+          tier1: null,
+          tier2: null
+        };
       }
 
+      const cap1Tier = Math.min(floorCap, weightCap);
+      const canStack2 = hMm * 2 <= spec.height;
+      const cap2Tier = Math.min(canStack2 ? floorCap * 2 : floorCap, weightCap);
+
+      const raw1 = cap1Tier > 0 ? qty / cap1Tier : 0;
+      const raw2 = cap2Tier > 0 ? qty / cap2Tier : 0;
+
       return {
+        exceeded: false,
         tier1: ceilOneDecimal(raw1),
         tier2: ceilOneDecimal(raw2)
       };
+    }
+
+    function formatContainerCell(cntObj) {
+      if (!cntObj || cntObj.exceeded || cntObj.tier1 === null || cntObj.tier2 === null) {
+        return `<div class="over-size">규격 초과<br>규격 초과</div>`;
+      }
+      return `<div class="stack-val">${cntObj.tier1.toFixed(1)}개<br>${cntObj.tier2.toFixed(1)}개</div>`;
     }
 
     function addCargo() {
@@ -1047,9 +1062,9 @@
       const volWeightKg = totalVolumeCm3 / 6000;
       const cw = Math.max(totalWeightKg, volWeightKg);
 
-      const c20 = calcContainerNeed(CONTAINERS.ft20, wMm, dMm, hMm, weight, qty, totalCbm);
-      const c40 = calcContainerNeed(CONTAINERS.ft40, wMm, dMm, hMm, weight, qty, totalCbm);
-      const c40hc = calcContainerNeed(CONTAINERS.hc40, wMm, dMm, hMm, weight, qty, totalCbm);
+      const c20 = calcContainerNeed(CONTAINERS.ft20, wMm, dMm, hMm, weight, qty);
+      const c40 = calcContainerNeed(CONTAINERS.ft40, wMm, dMm, hMm, weight, qty);
+      const c40hc = calcContainerNeed(CONTAINERS.hc40, wMm, dMm, hMm, weight, qty);
 
       cargoList.push({
         id: Date.now(),
@@ -1103,20 +1118,35 @@
       let sumVolumeCm3 = 0;
       let sumWeightKg = 0;
       let sumCbm = 0;
-      let sum20T1 = 0, sum20T2 = 0;
-      let sum40T1 = 0, sum40T2 = 0;
-      let sumHcT1 = 0, sumHcT2 = 0;
+      let sum20T1 = 0, sum20T2 = 0, has20Over = false;
+      let sum40T1 = 0, sum40T2 = 0, has40Over = false;
+      let sumHcT1 = 0, sumHcT2 = 0, hasHcOver = false;
 
       let rowsHtml = cargoList.map((item, idx) => {
         sumVolumeCm3 += item.totalVolumeCm3;
         sumWeightKg += item.totalWeightKg;
         sumCbm += item.totalCbm;
-        sum20T1 += item.c20.tier1;
-        sum20T2 += item.c20.tier2;
-        sum40T1 += item.c40.tier1;
-        sum40T2 += item.c40.tier2;
-        sumHcT1 += item.c40hc.tier1;
-        sumHcT2 += item.c40hc.tier2;
+
+        if (item.c20.exceeded) {
+          has20Over = true;
+        } else {
+          sum20T1 += item.c20.tier1;
+          sum20T2 += item.c20.tier2;
+        }
+
+        if (item.c40.exceeded) {
+          has40Over = true;
+        } else {
+          sum40T1 += item.c40.tier1;
+          sum40T2 += item.c40.tier2;
+        }
+
+        if (item.c40hc.exceeded) {
+          hasHcOver = true;
+        } else {
+          sumHcT1 += item.c40hc.tier1;
+          sumHcT2 += item.c40hc.tier2;
+        }
 
         return `
           <tr>
@@ -1130,15 +1160,9 @@
             <td>
               <div class="stack-label">1단 적재<br>2단 적재</div>
             </td>
-            <td>
-              <div class="stack-val">${item.c20.tier1.toFixed(1)}개<br>${item.c20.tier2.toFixed(1)}개</div>
-            </td>
-            <td>
-              <div class="stack-val">${item.c40.tier1.toFixed(1)}개<br>${item.c40.tier2.toFixed(1)}개</div>
-            </td>
-            <td>
-              <div class="stack-val">${item.c40hc.tier1.toFixed(1)}개<br>${item.c40hc.tier2.toFixed(1)}개</div>
-            </td>
+            <td>${formatContainerCell(item.c20)}</td>
+            <td>${formatContainerCell(item.c40)}</td>
+            <td>${formatContainerCell(item.c40hc)}</td>
             <td>
               <button type="button" class="btn-delete" onclick="removeCargo(${item.id})">삭제</button>
             </td>
@@ -1150,6 +1174,18 @@
         const totalRt = Math.max(sumCbm, sumWeightKg / 1000);
         const totalCw = Math.max(sumWeightKg, sumVolumeCm3 / 6000);
 
+        const cell20Sum = has20Over
+          ? `<span class="over-size">규격 초과 포함<br>규격 초과 포함</span>`
+          : `${sum20T1.toFixed(1)}개<br>${sum20T2.toFixed(1)}개`;
+
+        const cell40Sum = has40Over
+          ? `<span class="over-size">규격 초과 포함<br>규격 초과 포함</span>`
+          : `${sum40T1.toFixed(1)}개<br>${sum40T2.toFixed(1)}개`;
+
+        const cellHcSum = hasHcOver
+          ? `<span class="over-size">규격 초과 포함<br>규격 초과 포함</span>`
+          : `${sumHcT1.toFixed(1)}개<br>${sumHcT2.toFixed(1)}개`;
+
         rowsHtml += `
           <tr class="total-row">
             <td>총 합계</td>
@@ -1159,9 +1195,9 @@
             <td>
               <div class="stack-label">1단 적재<br>2단 적재</div>
             </td>
-            <td>${sum20T1.toFixed(1)}개<br>${sum20T2.toFixed(1)}개</td>
-            <td>${sum40T1.toFixed(1)}개<br>${sum40T2.toFixed(1)}개</td>
-            <td>${sumHcT1.toFixed(1)}개<br>${sumHcT2.toFixed(1)}개</td>
+            <td>${cell20Sum}</td>
+            <td>${cell40Sum}</td>
+            <td>${cellHcSum}</td>
             <td></td>
           </tr>
         `;
