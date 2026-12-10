@@ -270,10 +270,10 @@
                 label_buyer_do: "매수인이 하는 일",
                 label_tip: "실무 팁",
                 label_related: "함께 보면 좋은 조건",
-                seller_badge: "매도인",
-                buyer_badge: "매수인",
-                seller_short: "매도인",
-                buyer_short: "매수인",
+                seller_badge: "매도인 부담",
+                buyer_badge: "매수인 부담",
+                seller_short: "매도인 부담",
+                buyer_short: "매수인 부담",
                 risk_title: "위험 이전 지점",
                 mode_row: "운송 방식",
                 risk_row: "위험 이전 시점",
@@ -293,10 +293,10 @@
                 label_buyer_do: "What Buyer Does",
                 label_tip: "Practical Tip",
                 label_related: "Related Rule",
-                seller_badge: "Seller",
-                buyer_badge: "Buyer",
-                seller_short: "Seller",
-                buyer_short: "Buyer",
+                seller_badge: "Seller Burden",
+                buyer_badge: "Buyer Burden",
+                seller_short: "Seller Burden",
+                buyer_short: "Buyer Burden",
                 risk_title: "Transfer of Risk",
                 mode_row: "Mode of Transport",
                 risk_row: "Transfer of Risk",
@@ -316,10 +316,10 @@
                 label_buyer_do: "买方负责事项",
                 label_tip: "实务提示",
                 label_related: "关联术语",
-                seller_badge: "卖方",
-                buyer_badge: "买方",
-                seller_short: "卖方",
-                buyer_short: "买方",
+                seller_badge: "卖方承担",
+                buyer_badge: "买方承担",
+                seller_short: "卖方承担",
+                buyer_short: "买方承担",
                 risk_title: "风险转移点",
                 mode_row: "运输方式",
                 risk_row: "风险转移点",
@@ -339,10 +339,10 @@
                 label_buyer_do: "買主が行うこと",
                 label_tip: "実務のヒント",
                 label_related: "あわせて見たい条件",
-                seller_badge: "売主",
-                buyer_badge: "買主",
-                seller_short: "売主",
-                buyer_short: "買主",
+                seller_badge: "売主負担",
+                buyer_badge: "買主負担",
+                seller_short: "売主負担",
+                buyer_short: "買主負担",
                 risk_title: "危険移転地点",
                 mode_row: "輸送形態",
                 risk_row: "危険移転地点",
@@ -482,6 +482,10 @@
             { ko: "양하 완료·수입", en: "Unloaded · Import" }
         ];
 
+        // burden 순서:
+        // [0] 포장비, [1] 적재비, [2] 수출항·지정장소까지 운송, [3] 수출 통관·세금,
+        // [4] 수출지 터미널 비용, [5] 운송수단 적재, [6] 운임, [7] 보험,
+        // [8] 도착지 터미널 비용, [9] 도착지까지 운송, [10] 도착지 양하, [11] 수입 통관·세금
         const TERMS_DATA = {
             EXW: {
                 code: "EXW", en: "Ex Works", ko: "공장인도", mode: "any",
@@ -534,7 +538,7 @@
             FCA: {
                 code: "FCA", en: "Free Carrier", ko: "운송인인도", mode: "any",
                 modeText: "Any Mode", riskText: "Delivery to Carrier",
-                sellerUpTo: 2, riskNodeIdx: 1, related: "EXW",
+                sellerUpTo: 1, riskNodeIdx: 1, related: "EXW",
                 burden: ["S", "S", "S", "S", "B", "B", "B", "-", "B", "B", "B", "B"],
                 i18n: {
                     ko: {
@@ -543,8 +547,8 @@
                         cautionTitle: "인도 장소(공장 vs 터미널) 구분이 중요합니다",
                         cautionBody: "매도인 구내에서 인도할 때는 상차 완료 시점, 그 외 지정 장소에서 인도할 때는 매도인 운송수단 위에서 양하 준비된 시점이 기준입니다.",
                         detail: "컨테이너 화물과 항공 화물에서 가장 실용적인 기본 조건입니다. 수출통관은 매도인이 진행하고, 이후 국제 운송과 수입통관은 매수인이 주도합니다.",
-                        sellerDo: ["물품 준비 및 수출통관", "지정 장소에서 매수인 지정 운송인에게 인도", "운송서류 발급 협조"],
-                        buyerDo: ["국제 주운송 계약 및 운임 지급", "적하보험 가입", "도착지 양하 및 수입통관·관세"],
+                        sellerDo: ["물품 준비·적재 및 수출통관", "지정 장소에서 매수인 지정 운송인에게 인도", "운송서류 발급 협조"],
+                        buyerDo: ["수출지 터미널 비용 및 국제 주운송 계약·운임 지급", "적하보험 가입", "도착지 양하 및 수입통관·관세"],
                         tip: "컨테이너 화물 거래 시 관행적인 FOB 대신 FCA를 사용하면 선적 전 CY 반입·파손 분쟁을 줄일 수 있습니다."
                     },
                     en: {
@@ -553,8 +557,8 @@
                         cautionTitle: "Distinguish seller's premises vs. other named places",
                         cautionBody: "At seller's premises, delivery occurs when loaded; elsewhere, when ready for unloading from seller's transport.",
                         detail: "A practical standard rule for container and air shipments where seller handles export clearance and buyer arranges main carriage and import clearance.",
-                        sellerDo: ["Prepare goods and export clearance", "Deliver to buyer's carrier at named place", "Assist with transport documents"],
-                        buyerDo: ["Main carriage contract and freight", "Cargo insurance", "Unloading at destination and import clearance"],
+                        sellerDo: ["Prepare/load goods and export clearance", "Deliver to buyer's carrier at named place", "Assist with transport documents"],
+                        buyerDo: ["Origin terminal charges and main carriage contract/freight", "Cargo insurance", "Unloading at destination and import clearance"],
                         tip: "Prefer FCA over FOB for containerized cargo to avoid pre-loading terminal risk gaps."
                     },
                     "zh-CN": {
@@ -563,18 +567,18 @@
                         cautionTitle: "注意区分“卖方所在地”与其他指定地点",
                         cautionBody: "在卖方所在地交货以装上运输工具为准；在其他指定地点交货以卖方运输工具上等待卸货为准。",
                         detail: "集装箱和空运实务中最稳妥的常用术语，由卖方负责出口清关，买方负责干线运输与进口清关。",
-                        sellerDo: ["备货及出口清关", "在指定地点向买方指定承运人交货", "协助办理运输单据"],
-                        buyerDo: ["订立干线运输合同并支付运费", "办理货运保险", "目的港卸货及进口清关·税费"],
+                        sellerDo: ["备货·装货及出口清关", "在指定地点向买方指定承运人交货", "协助办理运输单据"],
+                        buyerDo: ["起运港码头费及订立干线运输合同·付运费", "办理货运保险", "目的港卸货及进口清关·税费"],
                         tip: "集装箱运输建议优先使用 FCA 替代传统习惯中的 FOB。"
                     },
                     ja: {
-                        lead: "売主が輸出通関を終えた後、指定場所で売主指定の運送人に引き渡すと売主の義務が完了します。",
+                        lead: "売主が輸出通関を終えた後、指定場所で買主指定の運送人に引き渡すと売主の義務が完了します。",
                         usedFor: "コンテナ貨物（FCL・LCL）、航空貨物、複合一貫輸送",
                         cautionTitle: "売主構内か、その他の指定場所かで基準が異なります",
                         cautionBody: "売主構内では積込完了時、それ以外の指定場所では売主の輸送手段上で荷卸準備が整った時点が基準です。",
                         detail: "コンテナや航空輸送で実用性の高い基本条件です。輸出通関は売主、国際輸送と輸入通関は買主が担います。",
-                        sellerDo: ["物品準備および輸出通関", "指定場所で買主指定運送人へ引渡し", "船積書類作成への協力"],
-                        buyerDo: ["国際輸送契約および運賃支払い", "貨物保険の手配", "到着地荷卸および輸入通関・関税"],
+                        sellerDo: ["物品準備・積込および輸出通関", "指定場所で買主指定運送人へ引渡し", "船積書類作成への協力"],
+                        buyerDo: ["輸出地ターミナル費用および国際輸送契約・運賃支払", "貨物保険の手配", "到着地荷卸および輸入通関・関税"],
                         tip: "コンテナ輸送ではFOBよりもFCAを使うことで引き渡し時点の食い違いを防ぎやすくなります。"
                     }
                 }
@@ -582,7 +586,7 @@
             CPT: {
                 code: "CPT", en: "Carriage Paid To", ko: "운송비지급인도", mode: "any",
                 modeText: "Any Mode", riskText: "Delivery to First Carrier",
-                sellerUpTo: 5, riskNodeIdx: 1, related: "CIP",
+                sellerUpTo: 1, riskNodeIdx: 1, related: "CIP",
                 burden: ["S", "S", "S", "S", "S", "S", "S", "-", "B", "B", "B", "B"],
                 i18n: {
                     ko: {
@@ -592,7 +596,7 @@
                         cautionBody: "매도인이 목적지 운임을 내더라도 운송 중 파손·분실 위험은 수출지에서 운송인에게 넘긴 순간부터 매수인 책임입니다.",
                         detail: "매도인이 수출통관과 지정 목적지까지의 운송 계약을 체결하고 운임을 지급합니다. 매수인은 도착지 하역비(계약에 별도 정함이 없는 한)와 수입통관·관세를 부담합니다.",
                         sellerDo: ["수출통관 및 지정 목적지까지의 운송 계약·운임 지급", "인도 통지 및 운송서류 제공"],
-                        buyerDo: ["수출지 인도 이후의 화물 위험 부담", "적하보험 가입", "수입통관 및 관세·부가세 납부"],
+                        buyerDo: ["수출지 인도 이후의 화물 위험 부담", "적하보험 가입", "도착지 터미널·양하 및 수입통관·관세 납부"],
                         tip: "항공운송이나 복합운송에서 매도인이 운임을 부담할 때 활용하며, 보험이 필요하다면 CIP를 검토하세요."
                     },
                     en: {
@@ -602,7 +606,7 @@
                         cautionBody: "Even though seller pays freight to destination, risk of loss or damage passes to buyer upon delivery to first carrier.",
                         detail: "Seller handles export clearance and contracts carriage to destination; buyer bears transit risk, destination unloading (unless agreed otherwise), and import clearance.",
                         sellerDo: ["Export clearance and carriage contract/freight to destination", "Delivery notice and transport documents"],
-                        buyerDo: ["Risk after delivery to first carrier", "Cargo insurance", "Import clearance and duties/taxes"],
+                        buyerDo: ["Risk after delivery to first carrier", "Cargo insurance", "Destination terminal/unloading and import clearance/duties"],
                         tip: "Use CPT when seller pays freight in air/multimodal trade; consider CIP if insurance is also required."
                     },
                     "zh-CN": {
@@ -612,7 +616,7 @@
                         cautionBody: "即使卖方支付了至目的地的运费，货物交第一承运人后的运输风险仍由买方承担。",
                         detail: "卖方负责出口清关并安排至目的地的运输，买方承担运输风险、目的港卸货费（另有约定除外）及进口清关与税费。",
                         sellerDo: ["出口清关及订立至目的地运输合同·付运费", "交货通知及提供运输单据"],
-                        buyerDo: ["交第一承运人后的货物风险", "办理货运保险", "进口清关及缴纳关税·增值税"],
+                        buyerDo: ["交第一承运人后的货物风险", "办理货运保险", "目的港码头·卸货及进口清关·缴纳关税·增值税"],
                         tip: "空运或多式联运由卖方付运费时适用；若需保险可考虑 CIP。"
                     },
                     ja: {
@@ -622,7 +626,7 @@
                         cautionBody: "目的地までの運賃を売主が払っても、運送人に引き渡した後の滅失・損傷リスクは買主が負います。",
                         detail: "売主が輸出通関と目的地までの輸送契約・運賃を負担し、買主は輸送中の危険、到着地荷卸費用（特約なき場合）、輸入通関・関税を負担します。",
                         sellerDo: ["輸出通関および目的地までの輸送契約・運賃支払", "引渡通知および運送書類の提供"],
-                        buyerDo: ["最初の運送人引渡後の危険負担", "貨物保険の手配", "輸入通関および関税・消費税の支払い"],
+                        buyerDo: ["最初の運送人引渡後の危険負担", "貨物保険の手配", "到着地ターミナル・荷卸および輸入通関・関税・消費税の支払い"],
                         tip: "航空や複合輸送で売主が運賃を負担する場合に使い、保険も必要な場合はCIPを検討します。"
                     }
                 }
@@ -630,7 +634,7 @@
             CIP: {
                 code: "CIP", en: "Carriage and Insurance Paid To", ko: "운송비·보험료지급인도", mode: "any",
                 modeText: "Any Mode", riskText: "Delivery to First Carrier",
-                sellerUpTo: 5, riskNodeIdx: 1, related: "CIF",
+                sellerUpTo: 1, riskNodeIdx: 1, related: "CIF",
                 burden: ["S", "S", "S", "S", "S", "S", "S", "S", "B", "B", "B", "B"],
                 i18n: {
                     ko: {
@@ -640,7 +644,7 @@
                         cautionBody: "매도인은 원칙적으로 최대 담보 조건인 ICC(A) 수준의 적하보험을 가입해야 합니다.",
                         detail: "CPT와 마찬가지로 위험은 운송인 인도 시 매수인에게 이전되지만, 매도인이 매수인을 피보험자로 하는 적하보험을 부보할 의무를 집니다.",
                         sellerDo: ["수출통관 및 지정 목적지 운송 계약·운임 지급", "ICC(A) 기준 적하보험 가입 및 보험증명서 제공"],
-                        buyerDo: ["수출지 인도 이후의 위험 부담", "추가 보험(필요 시) 및 수입통관·관세"],
+                        buyerDo: ["수출지 인도 이후의 위험 부담", "추가 보험(필요 시) 및 도착지 비용·수입통관·관세"],
                         tip: "CIF와 달리 모든 운송방식에 쓸 수 있고 기본 보험 담보가 ICC(A)로 넓어 고가 화물에 적합합니다."
                     },
                     en: {
@@ -650,7 +654,7 @@
                         cautionBody: "Seller must obtain insurance complying with ICC (A) cover as the baseline.",
                         detail: "Like CPT, risk passes to buyer upon delivery to first carrier, while seller must also procure cargo insurance for buyer.",
                         sellerDo: ["Export clearance and carriage to destination", "Obtain ICC (A) cargo insurance and provide certificate"],
-                        buyerDo: ["Risk after delivery to first carrier", "Additional cover if needed and import clearance"],
+                        buyerDo: ["Risk after delivery to first carrier", "Additional cover if needed, destination charges and import clearance"],
                         tip: "Works across all transport modes and provides broader ICC (A) default coverage than CIF."
                     },
                     "zh-CN": {
@@ -660,7 +664,7 @@
                         cautionBody: "卖方通常需按 ICC（A）险别投保货运险。",
                         detail: "风险转移点与 CPT 相同，但卖方还须为买方投保货运险并提供保险凭证。",
                         sellerDo: ["出口清关及安排至目的地运输·付运费", "投保 ICC（A）货运险并提供保险单据"],
-                        buyerDo: ["交第一承运人后的风险", "按需补充保险及进口清关·税费"],
+                        buyerDo: ["交第一承运人后的风险", "按需补充保险、目的港费用及进口清关·税费"],
                         tip: "适用于各种运输方式，且默认保险保障范围高于 CIF。"
                     },
                     ja: {
@@ -670,7 +674,7 @@
                         cautionBody: "売主は原則としてICC（A）条件水準の貨物保険を手配する必要があります。",
                         detail: "危険移転はCPTと同じく最初の運送人引渡時ですが、売主に買主のための貨物保険手配義務が加わります。",
                         sellerDo: ["輸出通関および目的地までの輸送手配・運賃支払", "ICC（A）基準の貨物保険手配と証明書提供"],
-                        buyerDo: ["最初の運送人引渡後の危険負担", "必要に応じた追加保険および輸入通関・関税"],
+                        buyerDo: ["最初の運送人引渡後の危険負担", "必要に応じた追加保険・到着地費用および輸入通関・関税"],
                         tip: "全輸送形態で使え、基本保険条件がICC（A）となるため高価貨物に適しています。"
                     }
                 }
@@ -832,7 +836,7 @@
                         cautionBody: "배 옆에 물품을 갖다 놓은 뒤 크레인 등으로 배에 싣는 과정부터 매수인이 부담합니다.",
                         detail: "수출통관 후 선적항 부두 또는 바지선 옆에 화물을 인도하면 매도인의 비용 및 위험 부담이 종료됩니다.",
                         sellerDo: ["수출통관 및 선적항 본선 선측에 물품 배치", "인도 통지 및 관련 서류 제공"],
-                        buyerDo: ["본선 적재 및 해상운송 계약·운임 지급", "적하보험 가입 및 수입통관"],
+                        buyerDo: ["수출지 터미널 비용·본선 적재 및 해상운송 계약·운임 지급", "적하보험 가입 및 수입통관"],
                         tip: "컨테이너 터미널(CY)에 반입되는 일반 컨테이너 화물에는 FCA가 더 적합합니다."
                     },
                     en: {
@@ -842,7 +846,7 @@
                         cautionBody: "Once placed alongside the vessel, lifting/loading onto the ship and ocean freight are buyer's responsibility.",
                         detail: "Seller completes export clearance and places goods alongside the vessel at the named port.",
                         sellerDo: ["Export clearance and place alongside vessel", "Delivery notice and documents"],
-                        buyerDo: ["Loading on vessel and ocean freight contract", "Cargo insurance and import clearance"],
+                        buyerDo: ["Origin terminal/loading on vessel and ocean freight contract", "Cargo insurance and import clearance"],
                         tip: "Use FCA rather than FAS for containerized goods handed over at a terminal."
                     },
                     "zh-CN": {
@@ -852,7 +856,7 @@
                         cautionBody: "货物靠船边后，吊装上船及后续海运费均由买方负责。",
                         detail: "卖方办理出口清关并将货物交至装运港船边，此后费用与风险转归买方。",
                         sellerDo: ["出口清关及在装运港船边交货", "交货通知及提供单据"],
-                        buyerDo: ["装船及订立海运合同·付海运费", "货运保险及进口清关"],
+                        buyerDo: ["起运港码头费·装船及订立海运合同·付海运费", "货运保险及进口清关"],
                         tip: "集装箱货物通常更适合使用 FCA。"
                     },
                     ja: {
@@ -862,7 +866,7 @@
                         cautionBody: "船側に置いた後の本船への積込作業や海上運賃は買主が負担します。",
                         detail: "輸出通関後、船積港の本船船側に物品を配置した時点で売主の費用・危険負担が終わります。",
                         sellerDo: ["輸出通関および船積港の船側への配置", "引渡通知および書類の提供"],
-                        buyerDo: ["本船積込および海上輸送契約・運賃支払", "貨物保険および輸入通関"],
+                        buyerDo: ["輸出地ターミナル費用・本船積込および海上輸送契約・運賃支払", "貨物保険および輸入通関"],
                         tip: "ターミナル搬入となるコンテナ貨物にはFCAが適しています。"
                     }
                 }
@@ -918,7 +922,7 @@
             CFR: {
                 code: "CFR", en: "Cost and Freight", ko: "운임포함인도", mode: "sea",
                 modeText: "Sea & Inland Waterway", riskText: "On Board Vessel",
-                sellerUpTo: 5, riskNodeIdx: 3, related: "CIF",
+                sellerUpTo: 3, riskNodeIdx: 3, related: "CIF",
                 burden: ["S", "S", "S", "S", "S", "S", "S", "-", "B", "B", "B", "B"],
                 i18n: {
                     ko: {
@@ -966,7 +970,7 @@
             CIF: {
                 code: "CIF", en: "Cost, Insurance and Freight", ko: "운임·보험료포함인도", mode: "sea",
                 modeText: "Sea & Inland Waterway", riskText: "On Board Vessel",
-                sellerUpTo: 5, riskNodeIdx: 3, related: "CFR",
+                sellerUpTo: 3, riskNodeIdx: 3, related: "CFR",
                 burden: ["S", "S", "S", "S", "S", "S", "S", "S", "B", "B", "B", "B"],
                 i18n: {
                     ko: {
@@ -1256,6 +1260,3 @@
     </script>
 </body>
 </html>
-```[cite: 9]
-
-파일을 저장(`Ctrl+S`)한 뒤 브라우저에서 `Ctrl+Shift+R`로 새로고침해 보시면 버튼 목록, 타임라인, 핵심 정리, 비용·위험 부담 표와 언어 전환이 모두 동작합니다[cite: 9].
