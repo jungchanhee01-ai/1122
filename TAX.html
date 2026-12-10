@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FUTURE GLS - 관부가세 계산기</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Remix Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+  <!-- Google Fonts (Pretendard) -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard.css" />
+  <style>
+    body {
+      font-family: 'Pretard', -apple-system, BlinkMacSystemFont, "Noto Sans KR", sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+    }
+    .dynamic-nav {
+      font-size: 1rem;
+      gap: 2rem;
+    }
+
+    .tax-page {
+      --primary: #ea580c;
+      --primary-hover: #c2410c;
+      --bg-sub: #f4f6fa;
+      --border: #dfe4ee;
+      --text-main: #191f28;
+      --text-sub: #4e5968;
+      --text-muted: #8b95a1;
+      --radius-lg: 14px;
+      --radius-md: 8px;
+      --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.04);
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+    .tax-wrapper {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .tax-header h1 {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      letter-spacing: -0.5px;
+      color: var(--text-main);
+    }
+
+    .tax-header p {
+      font-size: 14px;
+      color: var(--text-sub);
+      margin-bottom: 24px;
+    }
+
+    .notice-bar {
+      background-color: var(--bg-sub);
+      border-radius: var(--radius-md);
+      padding: 13px 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-sub);
+      margin-bottom: 20px;
+    }
+
+    .notice-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background-color: #8b95a1;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid #eef1f6;
+      border-radius: var(--radius-lg);
+      padding: 28px 32px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 24px;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .required-note {
+      font-size: 12px;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .form-row {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 22px;
+    }
+
+    .form-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .form-label {
+      width: 155px;
+      font-size: 14px;
+      font-weight: 600;
+      padding-top: 10px;
+      flex-shrink: 0;
+      color: var(--text-main);
+    }
+
+    .form-label .req {
+      color: var(--primary);
+      margin-left: 2px;
+    }
+
+    .form-control-group {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .input-guide {
+      font-size: 12.5px;
+      color: var(--text-sub);
+      margin-bottom: 8px;
+      line-height: 1.5;
+    }
+
+    .input-with-suffix {
+      position: relative;
+      max-width: 320px;
+      width: 100%;
+    }
+
+    .tax-page input[type="text"],
+    .tax-page input[type="number"] {
+      height: 42px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0 14px;
+      font-size: 14px;
+      color: var(--text-main);
+      background-color: #fff;
+      outline: none;
+      transition: border-color 0.15s;
+      width: 100%;
+    }
+
+    .tax-page input[type="text"]:focus,
+    .tax-page input[type="number"]:focus {
+      border-color: var(--primary);
+    }
+
+    .tax-page input[type="number"]::-webkit-outer-spin-button,
+    .tax-page input[type="number"]::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    .tax-page input[type="number"] {
+      -moz-appearance: textfield;
+    }
+
+    .input-with-suffix input {
+      padding-right: 52px;
+    }
+
+    .input-suffix {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .cif-box {
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .btn-row {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 24px;
+      flex-wrap: wrap;
+    }
+
+    .btn-secondary {
+      background-color: #ffffff;
+      color: var(--text-sub);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 24px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s;
+    }
+
+    .btn-secondary:hover {
+      background-color: #f8fafc;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 12px 40px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .result-section {
+      background-color: var(--bg-sub);
+      border-radius: var(--radius-lg);
+      padding: 24px 28px;
+      margin-bottom: 24px;
+    }
+
+    .result-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .result-table-wrap {
+      background: #fff;
+      border-radius: var(--radius-md);
+      border: 1px solid #e6ebf2;
+      overflow-x: auto;
+    }
+
+    table.result-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 600px;
+      font-size: 13.5px;
+    }
+
+    .result-table th {
+      background-color: #f8fafc;
+      color: var(--text-sub);
+      font-weight: 600;
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 1px solid #edf0f5;
+    }
+
+    .result-table th.num,
+    .result-table td.num {
+      text-align: right;
+    }
+
+    .result-table td {
+      padding: 15px 16px;
+      border-bottom: 1px solid #f1f3f7;
+      vertical-align: middle;
+    }
+
+    .result-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .total-row {
+      background-color: #fff7ed;
+    }
+
+    .total-row td {
+      font-weight: 800;
+      color: var(--primary);
+      border-top: 1px solid #fed7aa;
+      font-size: 14.5px;
+    }
+
+    .total-row td:first-child {
+      color: var(--text-main);
+    }
+
+    .guide-section {
+      background: #ffffff;
+      border: 1px solid #eef1f6;
+      border-radius: var(--radius-lg);
+      padding: 28px 32px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .guide-section h2 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: var(--text-main);
+    }
+
+    @media (max-width: 680px) {
+      .card,
+      .guide-section { padding: 20px; }
+      .result-section { padding: 20px 16px; }
+      .form-row { flex-direction: column; }
+      .form-label { width: 100%; padding-top: 0; margin-bottom: 8px; }
+      .btn-primary,
+      .btn-secondary { width: 100%; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col justify-between antialiased selection:bg-orange-600 selection:text-white">
+
+  <!-- Top Bar -->
+  <div class="bg-slate-900 text-slate-300 text-xs py-2 px-4 border-b border-slate-800">
+    <div class="max-w-[1440px] mx-auto flex justify-between items-center px-4">
+      <div class="flex items-center gap-4">
+        <span class="flex items-center gap-1.5"><i class="ri-global-line text-orange-500"></i> SINCE 2013 · GLOBAL SMART FORWARDING</span>
+        <span class="hidden md:inline text-slate-700">|</span>
+        <span class="hidden md:inline text-slate-300" data-i18n="cs_center">고객센터: 02-712-0410(Rep) | 팩스: 02-712-0411 (평일 09:00 - 18:00)</span>
+      </div>
+      <div class="flex items-center gap-4 font-medium">
+        <a href="index.html#tracking" class="hover:text-orange-400 transition-colors" data-i18n="nav_tracking">화물 추적</a>
+        <a href="index.html#exchange" class="hover:text-orange-400 transition-colors" data-i18n="nav_exchange">환율 조회</a>
+        <a href="index.html#quote" class="hover:text-orange-400 transition-colors text-orange-400 font-bold" data-i18n="nav_quote">견적 요청</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Header -->
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md shadow-sm border-b border-slate-200">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 h-20 flex items-center justify-between gap-4">
+      <!-- 로고 영역 -->
+      <a href="index.html" class="flex items-center gap-2.5 shrink-0">
+        <img src="logo/logo.png" alt="FUTURE GLS 로고" class="h-16 sm:h-20 w-48 sm:w-64 object-contain mix-blend-multiply">
+      </a>
+      <!-- 중앙 네비게이션 -->
+      <nav class="hidden lg:flex items-center font-bold text-slate-700 dynamic-nav transition-all">
+        <a href="ceo.html" class="hover:text-orange-600 transition-colors whitespace-nowrap" data-i18n="menu_ceo">회사소개</a>
+        <a href="ocean.html" class="hover:text-orange-600 transition-colors whitespace-nowrap" data-i18n="menu_ocean">해상운송</a>
+        <a href="air.html" class="hover:text-orange-600 transition-colors whitespace-nowrap" data-i18n="menu_air">항공운송</a>
+        <a href="triangle.html" class="hover:text-orange-600 transition-colors whitespace-nowrap" data-i18n="menu_triangle">삼국간운송</a>
+        <a href="customs.html" class="hover:text-orange-600 transition-colors whitespace-nowrap" data-i18n="menu_customs">통관업무</a>
+        <a href="board.html" class="hover:text-orange-600 transition-colors whitespace-nowrap" data-i18n="menu_board">업계소식</a>
+      </nav>
+
+      <div id="authButtons" class="flex items-center gap-2.5 shrink-0">
+        <div class="relative">
+          <button type="button" onclick="toggleLangMenu(event)" id="currentLangBtn" class="inline-flex items-center gap-1.5 text-xs font-bold px-4 py-2.5 rounded-xl bg-slate-100 border border-slate-200 text-slate-700 hover:bg-slate-200 transition-all">
+            <i class="ri-global-line"></i> <span id="langBtnText">KOR</span> <i class="ri-arrow-down-s-line"></i>
+          </button>
+          <div id="langDropdown" class="hidden absolute right-0 mt-2 w-32 bg-white rounded-xl shadow-xl border border-slate-100 py-2 z-50 text-xs font-bold text-slate-700">
+            <a href="javascript:void(0);" onclick="changeLanguage('ko', 'KOR')" class="block px-4 py-2 hover:bg-slate-50 hover:text-orange-600">한국어</a>
+            <a href="javascript:void(0);" onclick="changeLanguage('en', 'ENG')" class="block px-4 py-2 hover:bg-slate-50 hover:text-orange-600">English</a>
+            <a href="javascript:void(0);" onclick="changeLanguage('zh-CN', 'CHN')" class="block px-4 py-2 hover:bg-slate-50 hover:text-orange-600">中文</a>
+            <a href="javascript:void(0);" onclick="changeLanguage('ja', 'JPN')" class="block px-4 py-2 hover:bg-slate-50 hover:text-orange-600">日本語</a>
+          </div>
+        </div>
+        <a href="index.html#tracking" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2.5 rounded-xl bg-slate-100 border border-slate-200 text-slate-700 hover:bg-slate-200 transition-all whitespace-nowrap">
+          <i class="ri-search-line"></i> <span data-i18n="btn_tracking">화물 추적</span>
+        </a>
+        <a href="index.html#quote" class="inline-flex items-center gap-1.5 text-xs font-bold px-4 py-2.5 rounded-xl bg-orange-600 text-white hover:bg-orange-700 transition-all shadow-md shadow-orange-600/20 whitespace-nowrap">
+          <span data-i18n="btn_quote">견적 요청</span> <i class="ri-arrow-right-line"></i>
+        </a>
+        <!-- 관리자 버튼 영역 -->
+        <div id="adminContainer" class="relative group py-2">
+          <a id="adminBtn" href="login/login.html" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-2.5 rounded-xl bg-slate-900 text-white hover:bg-slate-800 transition-all shadow-md whitespace-nowrap">
+            <i class="ri-user-settings-line"></i> <span data-i18n="btn_admin">Admin</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 본문 영역 -->
+  <main class="tax-page py-12 sm:py-16 w-full flex-1">
+    <div class="tax-wrapper px-4 sm:px-6">
+      <div class="tax-header">
+        <h1 data-i18n="tax_title">관부가세 계산기</h1>
+        <p data-i18n="tax_subtitle">수입 시 국내에서 발생하는 예상 과세가격, 관세, 부가가치세를 자동 산출해 드립니다.</p>
+      </div>
+
+      <div class="notice-bar">
+        <span class="notice-icon">i</span>
+        <span data-i18n="tax_notice">본 계산기는 참고용 예상 세액 산출 도구이며, 실제 세액은 세관 고시환율, 품목분류(HS Code) 및 협정세율 적용 여부에 따라 달라질 수 있습니다.</span>
+      </div>
+
+      <!-- 입력 카드 -->
+      <div class="card">
+        <div class="card-top">
+          <div class="card-title" data-i18n="tax_input_title">수입 화물 정보 입력</div>
+          <div class="required-note" data-i18n="tax_required_note">* 표시는 필수 입력 항목입니다.</div>
+        </div>
+
+        <!-- 1. 물품가격 -->
+        <div class="form-row">
+          <div class="form-label"><span data-i18n="tax_label_goods">물품가격</span><span class="req">*</span></div>
+          <div class="form-control-group">
+            <div class="input-guide" data-i18n="tax_guide_goods">인보이스(Invoice)에 기재된 물품가격(물류비용 제외)을 입력해 주세요.</div>
+            <div class="input-with-suffix">
+              <input type="text" id="goodsPrice" inputmode="decimal" placeholder="0.00" />
+              <span class="input-suffix">USD</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. 국제 운송료 -->
+        <div class="form-row">
+          <div class="form-label"><span data-i18n="tax_label_freight">국제 운송료</span><span class="req">*</span></div>
+          <div class="form-control-group">
+            <div class="input-guide" data-i18n="tax_guide_freight">Ocean Freight, Air Freight + BAF, CAF, EBS, CIC, CRS 등 운임성 비용을 모두 합한 금액을 입력해 주세요. '+'로 이어서 입력할 수 있습니다. (예: 1200 + 150 + 50)</div>
+            <div class="input-with-suffix">
+              <input type="text" id="freightExpr" inputmode="text" placeholder="0.00" />
+              <span class="input-suffix">USD</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. 적하보험 -->
+        <div class="form-row">
+          <div class="form-label"><span data-i18n="tax_label_insurance">적하보험</span></div>
+          <div class="form-control-group">
+            <div class="input-guide" data-i18n="tax_guide_insurance">물품가격 × 110% × 0.03%로 자동 산출되며, 최소 20.00 USD가 적용됩니다. 직접 금액을 입력하거나 미적용할 수 있습니다.</div>
+            <div class="flex flex-wrap items-center gap-3">
+              <div class="input-with-suffix">
+                <input type="number" id="insuranceInput" step="0.01" min="0" value="20.00" />
+                <span class="input-suffix">USD</span>
+              </div>
+              <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 cursor-pointer select-none">
+                <input type="checkbox" id="autoInsuranceChk" checked class="rounded border-slate-300 text-orange-600 focus:ring-orange-500" />
+                <span data-i18n="tax_auto_ins">자동 계산 (최소 $20)</span>
+              </label>
+              <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 cursor-pointer select-none">
+                <input type="checkbox" id="includeInsuranceChk" checked class="rounded border-slate-300 text-orange-600 focus:ring-orange-500" />
+                <span data-i18n="tax_inc_ins">과세가격에 포함</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. 적용 환율 -->
+        <div class="form-row">
+          <div class="form-label"><span data-i18n="tax_label_rate">적용 환율 (USD→KRW)</span><span class="req">*</span></div>
+          <div class="form-control-group">
+            <div class="input-guide" data-i18n="tax_guide_rate">관세청 과세환율 또는 원화 환산 기준 환율을 입력해 주세요.</div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <div class="input-with-suffix" style="max-width: 220px;">
+                <input type="number" id="exchangeRate" step="0.01" min="1" value="1400.00" />
+                <span class="input-suffix">KRW</span>
+              </div>
+              <button type="button" id="fetchRateBtn" class="px-3.5 py-2.5 rounded-lg border border-slate-300 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-700 transition inline-flex items-center gap-1.5">
+                <i class="ri-refresh-line"></i> <span data-i18n="tax_btn_fetch_rate">현재 환율 불러오기</span>
+              </button>
+              <span id="rateStatusText" class="text-xs text-slate-500"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. 관세율 / 부가세율 -->
+        <div class="form-row">
+          <div class="form-label"><span data-i18n="tax_label_duty_rate">관세율</span><span class="req">*</span></div>
+          <div class="form-control-group">
+            <div class="input-guide" data-i18n="tax_guide_duty_rate">기본 관세율 8%가 적용되어 있습니다. 품목 또는 협정세율 대상이면 해당 세율을 입력해 주세요.</div>
+            <div class="flex flex-wrap items-center gap-5">
+              <div class="input-with-suffix" style="max-width: 180px;">
+                <input type="number" id="dutyRate" step="0.1" min="0" max="1000" value="8" />
+                <span class="input-suffix">%</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold text-slate-600" data-i18n="tax_label_vat_rate">부가가치세율</span>
+                <div class="input-with-suffix" style="max-width: 150px;">
+                  <input type="number" id="vatRate" step="0.1" min="0" max="100" value="10" />
+                  <span class="input-suffix">%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 총 과세가격 (CIF VALUE) 요약 바 -->
+        <div class="cif-box">
+          <div>
+            <div class="text-xs font-bold text-slate-500" data-i18n="tax_cif_label">총 과세가격 (CIF VALUE)</div>
+            <div class="text-[11px] text-slate-400 mt-0.5" data-i18n="tax_cif_sub">물품가격 + 국제 운송료 + 적하보험</div>
+          </div>
+          <div class="text-right">
+            <div id="cifUsdDisplay" class="text-lg font-extrabold text-slate-900">0.00 USD</div>
+            <div id="cifKrwDisplay" class="text-sm font-bold text-orange-600">0원</div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn-secondary" id="resetBtn" data-i18n="tax_btn_reset">초기화</button>
+          <button type="button" class="btn-primary" id="calcBtn" data-i18n="tax_btn_calc">계산하기</button>
+        </div>
+      </div>
+
+      <!-- 계산 결과 섹션 -->
+      <div class="result-section">
+        <div class="result-header">
+          <div class="card-title" data-i18n="tax_result_title">예상 관부가세 계산 결과</div>
+          <div id="resultRateBadge" class="text-xs font-bold text-slate-500">적용 환율: 1,400.00 KRW/USD</div>
+        </div>
+
+        <div class="result-table-wrap">
+          <table class="result-table">
+            <thead>
+              <tr>
+                <th data-i18n="tax_th_item">구분</th>
+                <th class="num" data-i18n="tax_th_usd">금액 (USD)</th>
+                <th class="num" data-i18n="tax_th_krw">예상 금액 (KRW)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="font-semibold text-slate-800" data-i18n="tax_row_goods">물품가격</td>
+                <td class="num font-medium" id="resGoodsUsd">$0.00</td>
+                <td class="num font-medium" id="resGoodsKrw">₩0</td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-slate-800" data-i18n="tax_row_freight">국제 운송료</td>
+                <td class="num font-medium" id="resFreightUsd">$0.00</td>
+                <td class="num font-medium" id="resFreightKrw">₩0</td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-slate-800" data-i18n="tax_row_insurance">적하보험</td>
+                <td class="num font-medium" id="resInsUsd">$20.00</td>
+                <td class="num font-medium" id="resInsKrw">₩28,000</td>
+              </tr>
+              <tr>
+                <td class="font-bold text-slate-900" data-i18n="tax_row_cif">총 과세가격 (CIF)</td>
+                <td class="num font-bold text-slate-900" id="resCifUsd">$20.00</td>
+                <td class="num font-bold text-slate-900" id="resCifKrw">₩28,000</td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-slate-800"><span data-i18n="tax_row_duty">관세</span> <span id="resDutyRateLabel" class="text-xs text-slate-500">(8%)</span></td>
+                <td class="num font-medium" id="resDutyUsd">$1.60</td>
+                <td class="num font-medium" id="resDutyKrw">₩2,240</td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-slate-800"><span data-i18n="tax_row_vat">부가가치세</span> <span id="resVatRateLabel" class="text-xs text-slate-500">(10%)</span></td>
+                <td class="num font-medium" id="resVatUsd">$2.16</td>
+                <td class="num font-medium" id="resVatKrw">₩3,024</td>
+              </tr>
+              <tr class="total-row">
+                <td data-i18n="tax_row_total_tax">총 예상 세액 (관세 + 부가세)</td>
+                <td class="num" id="resTotalTaxUsd">$3.76</td>
+                <td class="num" id="resTotalTaxKrw">₩5,264</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="result-footnote">
+          <span class="notice-icon">i</span>
+          <span data-i18n="tax_footnote">관세 = 과세가격 × 관세율, 부가가치세 = (과세가격 + 관세) × 부가세율 기준으로 산출됩니다.</span>
+        </div>
+      </div>
+
+      <!-- 산출 기준 안내 -->
+      <div class="guide-section">
+        <h2 data-i18n="tax_guide_title">산출 기준 안내</h2>
+        <ul class="space-y-2 text-xs sm:text-sm text-slate-600 list-disc pl-5 leading-relaxed">
+          <li data-i18n="tax_info_1">과세가격(CIF)은 물품가격, 국제 운송료, 적하보험료를 합산하여 산출합니다.</li>
+          <li data-i18n="tax_info_2">적하보험 자동 계산 시 물품가격 × 110% × 0.03%가 적용되며, 산출액이 20.00 USD 미만일 경우 최소 20.00 USD가 반영됩니다.</li>
+          <li data-i18n="tax_info_3">실제 수입 통관 시에는 관세청 고시 과세환율과 세부 품목 세율, 개별소비세·주세·교육세 등 기타 세목이 적용될 수 있습니다.</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <footer class="bg-white text-slate-500 text-xs py-16 border-t border-slate-200">
+    <div class="max-w-7xl mx-auto px-12 sm:px-16 lg:px-20">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12 items-start">
+        <div>
+          <div class="flex items-center gap-2.5 text-slate-900 font-black text-lg mb-2">
+            <img src="logo/logo.png" alt="FUTURE GLS 로고" class="h-20 w-auto object-contain">
+          </div>
+          <p class="leading-relaxed text-slate-500" data-i18n="footer_desc">
+            글로벌 물류의 새로운 기준, FUTURE GLS.
+            고객의 <br>비즈니스 가치를 전 세계로 안전하게 전달합니다.
+          </p>
+        </div>
+        <div>
+          <h4 class="text-slate-900 font-bold mb-4 text-sm" data-i18n="footer_col1_title">주요 서비스</h4>
+          <ul class="space-y-2.5">
+            <li><a href="ocean.html" class="hover:text-orange-600 transition-colors" data-i18n="footer_s1">해상 운송 (FCL/LCL)</a></li>
+            <li><a href="air.html" class="hover:text-orange-600 transition-colors" data-i18n="footer_s2">항공 화물 운송</a></li>
+            <li><a href="customs.html" class="hover:text-orange-600 transition-colors" data-i18n="footer_s3">수출입 통관 대행</a></li>
+            <li><a href="board.html" class="hover:text-orange-600 transition-colors" data-i18n="footer_s4">업계 소식</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-slate-900 font-bold mb-4 text-sm" data-i18n="footer_col2_title">고객 센터</h4>
+          <p class="mb-1.5" data-i18n="footer_tel">전화: 02-712-0410(Rep)</p>
+          <p class="mb-1.5" data-i18n="footer_fax">팩스: 02-712-0411</p>
+          <p class="mb-1.5" data-i18n="footer_email">이메일: future@futuregls.com</p>
+          <p data-i18n="footer_hours">운영시간: 평일 09:00 - 18:00</p>
+        </div>
+        <div>
+          <h4 class="text-slate-900 font-bold mb-4 text-sm" data-i18n="footer_col3_title">본사 위치</h4>
+          <p class="leading-relaxed" data-i18n="footer_addr">
+            서울시 강남구 테헤란로 64길 13, 9층<br> (대치동, 풍림아이원레몬) <br>
+            사업자등록번호: 105-87-87676 | 대표이사: 정주만
+          </p>
+        </div>
+      </div>
+      <div class="pt-8 border-t border-slate-100 text-center text-slate-400">
+        <p>&copy; 2026 FUTURE GLS Co., Ltd. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const i18nData = {
+      en: {
+        cs_center: "Customer Center: 02-712-0410(Rep) | Fax: 02-712-0411 (Weekdays 09:00 - 18:00)",
+        nav_tracking: "Cargo Tracking",
+        nav_exchange: "Exchange Rates",
+        nav_quote: "Get a Quote",
+        menu_ceo: "About Us",
+        menu_air: "Air Freight",
+        menu_ocean: "Ocean Freight",
+        menu_triangle: "Triangle Trade",
+        menu_customs: "Customs",
+        menu_board: "Industry News",
+        btn_tracking: "Cargo Tracking",
+        btn_quote: "Request Quote",
+        btn_admin: "Admin",
+        tax_title: "Import Duty & VAT Calculator",
+        tax_subtitle: "Automatically calculate estimated customs duty, VAT, and CIF value for imported goods.",
+        tax_notice: "This calculator is for reference only. Actual duties and taxes may vary depending on customs exchange rates, HS classification, and FTA preferential rates.",
+        tax_input_title: "Import Cargo Details",
+        tax_required_note: "* indicates required fields.",
+        tax_label_goods: "Goods Value",
+        tax_guide_goods: "Enter the goods value stated on the invoice (excluding logistics charges).",
+        tax_label_freight: "International Freight",
+        tax_guide_freight: "Enter total freight-related charges (Ocean/Air Freight + BAF, CAF, EBS, CIC, CRS, etc.). You can chain values with '+'.",
+        tax_label_insurance: "Cargo Insurance",
+        tax_guide_insurance: "Auto-calculated as Goods Value × 110% × 0.03% (minimum 20.00 USD), or enter manually / toggle inclusion.",
+        tax_auto_ins: "Auto Calc (Min $20)",
+        tax_inc_ins: "Include in CIF",
+        tax_label_rate: "Exchange Rate (USD→KRW)",
+        tax_guide_rate: "Enter customs reference rate or KRW conversion rate.",
+        tax_btn_fetch_rate: "Fetch Current Rate",
+        tax_label_duty_rate: "Duty Rate",
+        tax_guide_duty_rate: "Default duty rate is 8%. Enter applicable tariff or FTA rate if needed.",
+        tax_label_vat_rate: "VAT Rate",
+        tax_cif_label: "Total Taxable Value (CIF VALUE)",
+        tax_cif_sub: "Goods Value + International Freight + Cargo Insurance",
+        tax_btn_reset: "Reset",
+        tax_btn_calc: "Calculate",
+        tax_result_title: "Estimated Duty & VAT Results",
+        tax_th_item: "Item",
+        tax_th_usd: "Amount (USD)",
+        tax_th_krw: "Estimated (KRW)",
+        tax_row_goods: "Goods Value",
+        tax_row_freight: "International Freight",
+        tax_row_insurance: "Cargo Insurance",
+        tax_row_cif: "Total CIF Value",
+        tax_row_duty: "Customs Duty",
+        tax_row_vat: "Value Added Tax (VAT)",
+        tax_row_total_tax: "Total Estimated Tax (Duty + VAT)",
+        tax_footnote: "Calculated as Duty = CIF × Duty Rate, and VAT = (CIF + Duty) × VAT Rate.",
+        tax_guide_title: "Calculation Guidelines",
+        tax_info_1: "CIF value is calculated from goods value, international freight, and cargo insurance.",
+        tax_info_2: "Auto insurance uses Goods Value × 110% × 0.03% with a minimum of 20.00 USD.",
+        tax_info_3: "Actual customs clearance may involve official customs rates, specific tariff codes, and additional taxes.",
+        footer_desc: "New standard in global logistics, FUTURE GLS.<br>Safely delivering your business value worldwide.",
+        footer_col1_title: "Key Services",
+        footer_s1: "Ocean Freight (FCL/LCL)",
+        footer_s2: "Air Freight",
+        footer_s3: "Customs Clearance Agency",
+        footer_s4: "Industry News",
+        footer_col2_title: "Customer Center",
+        footer_tel: "Tel: 02-712-0410(Rep)",
+        footer_fax: "Fax: 02-712-0411",
+        footer_email: "Email: future@futuregls.com",
+        footer_hours: "Hours: Weekdays 09:00 - 18:00",
+        footer_col3_title: "Head Office",
+        footer_addr: "9th Floor, 13 Teheran-ro 64-gil, Gangnam-gu, Seoul, Korea<br>Business Registration No.: 105-87-87676 <br> CEO: Juman Jung"
+      },
+      "zh-CN": {
+        cs_center: "客服中心：02-712-0410(Rep) | 传真：02-712-0411 (工作日 09:00 - 18:00)",
+        nav_tracking: "货物追踪",
+        nav_exchange: "汇率查询",
+        nav_quote: "报价申请",
+        menu_ceo: "公司介绍",
+        menu_air: "航空运输",
+        menu_ocean: "海上运输",
+        menu_triangle: "三角贸易",
+        menu_customs: "清关业务",
+        menu_board: "行业动态",
+        btn_tracking: "货物追踪",
+        btn_quote: "报价申请",
+        btn_admin: "Admin",
+        tax_title: "关税及增值税计算器",
+        tax_subtitle: "自动计算进口货物的完税价格（CIF）、关税及增值税预估金额。",
+        tax_notice: "本计算器仅供参考，实际税费可能因海关汇率、税则号列及协定税率而有所不同。",
+        tax_input_title: "输入进口货物信息",
+        tax_required_note: "* 号为必填项。",
+        tax_label_goods: "货值（物价）",
+        tax_guide_goods: "请输入发票（Invoice）上记载的货值（不含物流费用）。",
+        tax_label_freight: "国际运费",
+        tax_guide_freight: "请输入海运/空运运费及 BAF、CAF、EBS、CIC、CRS 等运杂费总和，可使用 '+' 累加输入。",
+        tax_label_insurance: "货运保险费",
+        tax_guide_insurance: "按 货值 × 110% × 0.03% 自动计算（最低 20.00 USD），也可手动输入或选择是否计入。",
+        tax_auto_ins: "自动计算（最低 $20）",
+        tax_inc_ins: "计入完税价格",
+        tax_label_rate: "适用汇率 (USD→KRW)",
+        tax_guide_rate: "请输入海关折算汇率或韩元参考汇率。",
+        tax_btn_fetch_rate: "获取当前汇率",
+        tax_label_duty_rate: "关税税率",
+        tax_guide_duty_rate: "默认关税税率为 8%，如适用特定品目税率或协定税率请自行修改。",
+        tax_label_vat_rate: "增值税税率",
+        tax_cif_label: "总完税价格 (CIF VALUE)",
+        tax_cif_sub: "货值 + 国际运费 + 货运保险费",
+        tax_btn_reset: "重置",
+        tax_btn_calc: "计算",
+        tax_result_title: "预估关税与增值税结果",
+        tax_th_item: "项目",
+        tax_th_usd: "金额 (USD)",
+        tax_th_krw: "预估金额 (KRW)",
+        tax_row_goods: "货值",
+        tax_row_freight: "国际运费",
+        tax_row_insurance: "货运保险费",
+        tax_row_cif: "总完税价格 (CIF)",
+        tax_row_duty: "关税",
+        tax_row_vat: "增值税",
+        tax_row_total_tax: "预估税费合计（关税 + 增值税）",
+        tax_footnote: "计算公式：关税 = 完税价格 × 关税税率，增值税 =（完税价格 + 关税）× 增值税税率。",
+        tax_guide_title: "计算说明",
+        tax_info_1: "完税价格（CIF）由货值、国际运费与货运保险费组成。",
+        tax_info_2: "自动投保按 货值 × 110% × 0.03% 计算，最低按 20.00 USD 计。",
+        tax_info_3: "实际通关税费以海关公告汇率、具体商品税率及相关税费规定为准。",
+        footer_desc: "全球物流新标准，FUTURE GLS。<br>将您的商业价值安全送达全球。",
+        footer_col1_title: "主要服务",
+        footer_s1: "海运服务 (FCL/LCL)",
+        footer_s2: "空运服务",
+        footer_s3: "进出口报关代理",
+        footer_s4: "業界ニュース",
+        footer_col2_title: "客服中心",
+        footer_tel: "电话：02-712-0410(Rep)",
+        footer_fax: "传真：02-712-0411",
+        footer_email: "电子邮箱：future@futuregls.com",
+        footer_hours: "营业时间：工作日 09:00 - 18:00",
+        footer_col3_title: "总部地址",
+        footer_addr: "首尔特别市江南区德黑兰路64街13号9楼 (大峙洞、枫林I-One Lemon)<br>企业注册号: 105-87-87676  <br>代表理事: 郑周满"
+      },
+      ja: {
+        cs_center: "カスタマーセンター：02-712-0410(Rep) | FAX：02-712-0411 (平日 09:00 - 18:00)",
+        nav_tracking: "貨物追跡",
+        nav_exchange: "為替照会",
+        nav_quote: "お見積り",
+        menu_ceo: "会社紹介",
+        menu_air: "航空輸送",
+        menu_ocean: "海上輸送",
+        menu_triangle: "三国間輸送",
+        menu_customs: "通関業務",
+        menu_board: "業界ニュース",
+        btn_tracking: "貨物追跡",
+        btn_quote: "お見積り",
+        btn_admin: "Admin",
+        tax_title: "関税・付加価値税 計算機",
+        tax_subtitle: "輸入時に発生する予想課税価格、関税、付加価値税を自動計算します。",
+        tax_notice: "本計算機は参考用の試算ツールです。実際の税額は税関レート、品目分類、協定税率などにより異なる場合があります。",
+        tax_input_title: "輸入貨物情報の入力",
+        tax_required_note: "* 印は必須入力項目です。",
+        tax_label_goods: "物品価格",
+        tax_guide_goods: "インボイス記載の物品価格（物流費を除く）を入力してください。",
+        tax_label_freight: "国際運賃",
+        tax_guide_freight: "海上・航空運賃およびBAF、CAF、EBS、CIC、CRS等の運賃関連費用の合計を入力してください。「+」で連結入力も可能です。",
+        tax_label_insurance: "貨物保険料",
+        tax_guide_insurance: "物品価格 × 110% × 0.03%（最低20.00 USD）で自動計算されます。手動入力や算入有無の切替も可能です。",
+        tax_auto_ins: "自動計算（最低$20）",
+        tax_inc_ins: "課税価格に含める",
+        tax_label_rate: "適用レート (USD→KRW)",
+        tax_guide_rate: "税関課税レートまたはウォン換算レートを入力してください。",
+        tax_btn_fetch_rate: "現在レートを取得",
+        tax_label_duty_rate: "関税率",
+        tax_guide_duty_rate: "基本関税率8%が設定されています。品目や協定税率に合わせて変更してください。",
+        tax_label_vat_rate: "付加価値税率",
+        tax_cif_label: "総課税価格 (CIF VALUE)",
+        tax_cif_sub: "物品価格 + 国際運賃 + 貨物保険料",
+        tax_btn_reset: "初期化",
+        tax_btn_calc: "計算する",
+        tax_result_title: "予想関税・付加価値税 計算結果",
+        tax_th_item: "区分",
+        tax_th_usd: "金額 (USD)",
+        tax_th_krw: "予想金額 (KRW)",
+        tax_row_goods: "物品価格",
+        tax_row_freight: "国際運賃",
+        tax_row_insurance: "貨物保険料",
+        tax_row_cif: "総課税価格 (CIF)",
+        tax_row_duty: "関税",
+        tax_row_vat: "付加価値税",
+        tax_row_total_tax: "予想税額合計（関税 + 付加価値税）",
+        tax_footnote: "関税 = 課税価格 × 関税率、付加価値税 =（課税価格 + 関税）× 付加価値税率で算出します。",
+        tax_guide_title: "算出基準のご案内",
+        tax_info_1: "課税価格（CIF）は物品価格、国際運賃、貨物保険料の合計で算出します。",
+        tax_info_2: "自動保険は物品価格 × 110% × 0.03%（最低20.00 USD）が基準です。",
+        tax_info_3: "実際の通関時は税関公示レートや品目別税率、その他税目が適用される場合があります。",
+        footer_desc: "グローバル物流の新しい基準、FUTURE GLS。<br>お客様のビジネス価値を世界中へ安全にお届けします。",
+        footer_col1_title: "主なサービス",
+        footer_s1: "海上輸送 (FCL/LCL)",
+        footer_s2: "航空貨物輸送",
+        footer_s3: "輸出入通関代行",
+        footer_s4: "業界ニュース",
+        footer_col2_title: "カスタマーセンター",
+        footer_tel: "電話：02-712-0410(Rep)",
+        footer_fax: "ファックス：02-712-0411",
+        footer_email: "メール：future@futuregls.com",
+        footer_hours: "営業時間：平日 09:00 - 18:00",
+        footer_col3_title: "本社所在地",
+        footer_addr: "ソウル市江南区テヘラン路64キル13、9階 (大峙洞、豊林アイワンレモン)<br>事業者登録番号：105-87-87676 | 代表取締役：チョン・ジュマン"
+      }
+    };
+
+    const originalTextCache = new Map();
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const isLoggedIn = localStorage.getItem('isAdminLoggedIn');
+      const adminContainer = document.getElementById('adminContainer');
+
+      if (adminContainer) {
+        if (isLoggedIn === 'true') {
+          adminContainer.innerHTML = `
+            <div class="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold text-slate-800 bg-white px-3.5 py-2.5 rounded-xl border border-slate-200 shadow-sm shrink-0 cursor-pointer select-none">
+              <i class="ri-user-star-line text-orange-600"></i> Admin(FUTURE)
+            </div>
+            <div class="hidden group-hover:block absolute right-0 top-full w-28 bg-white rounded-xl shadow-xl border border-slate-100 py-1.5 z-50 text-xs font-bold text-slate-700">
+              <a href="javascript:void(0);" onclick="localStorage.removeItem('isAdminLoggedIn'); location.reload();" class="block px-4 py-2 hover:bg-slate-50 hover:text-red-600 text-center">로그아웃</a>
+            </div>
+          `;
+        } else {
+          adminContainer.innerHTML = `
+            <a href="login/login.html" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-2.5 rounded-xl bg-slate-900 text-white hover:bg-slate-800 transition-all shadow-md whitespace-nowrap">
+              <i class="ri-user-settings-line"></i> <span data-i18n="btn_admin">Admin</span>
+            </a>
+            <div class="hidden group-hover:block absolute right-0 top-full w-28 bg-white rounded-xl shadow-xl border border-slate-100 py-1.5 z-50 text-xs font-bold text-slate-700">
+              <a href="login/login.html" class="block px-4 py-2 hover:bg-slate-50 hover:text-orange-600 text-center">로그인</a>
+            </div>
+          `;
+        }
+      }
+
+      document.querySelectorAll('[data-i18n]').forEach(el => originalTextCache.set(el, el.innerHTML));
+      const savedLang = localStorage.getItem('site_lang') || 'ko';
+      if (savedLang !== 'ko') {
+        const map = { 'en': 'ENG', 'zh-CN': 'CHN', 'ja': 'JPN' };
+        applyCustomLanguage(savedLang, map[savedLang] || 'KOR');
+      }
+
+      bindCalculatorEvents();
+      recalculateAll(false);
+    });
+
+    function toggleLangMenu(e) {
+      e.stopPropagation();
+      document.getElementById('langDropdown').classList.toggle('hidden');
+    }
+
+    window.addEventListener('click', () => {
+      const dropdown = document.getElementById('langDropdown');
+      if (dropdown) dropdown.classList.add('hidden');
+    });
+
+    function changeLanguage(langCode, labelText) {
+      localStorage.setItem('site_lang', langCode);
+      document.documentElement.setAttribute('lang', langCode);
+      document.getElementById('langBtnText').innerText = labelText;
+      applyCustomLanguage(langCode, labelText);
+      document.getElementById('langDropdown').classList.add('hidden');
+    }
+
+    function applyCustomLanguage(lang, labelText = 'KOR') {
+      document.getElementById('langBtnText').innerText = labelText;
+      if (lang === 'ko') {
+        document.querySelectorAll('[data-i18n]').forEach(el => el.innerHTML = originalTextCache.get(el));
+        recalculateAll(false);
+        return;
+      }
+      const dict = i18nData[lang];
+      if (!dict) return;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.innerHTML = dict[key];
+      });
+      recalculateAll(false);
+    }
+
+    // '+'로 이어진 숫자 수식 파싱 (예: "1200 + 150 + 50" -> 1400)
+    function parseSumExpression(raw) {
+      if (!raw || typeof raw !== 'string') return 0;
+      const cleaned = raw.replace(/,/g, '').trim();
+      if (!cleaned) return 0;
+      const parts = cleaned.split('+').map(s => s.trim()).filter(Boolean);
+      let sum = 0;
+      for (const part of parts) {
+        const val = parseFloat(part);
+        if (isNaN(val) || val < 0) return NaN;
+        sum += val;
+      }
+      return sum;
+    }
+
+    function calcAutoInsurance(goodsUsd) {
+      if (goodsUsd <= 0) return 20;
+      const raw = goodsUsd * 1.1 * 0.0003;
+      return Math.max(20, Number(raw.toFixed(2)));
+    }
+
+    function fmtUsd(val) {
+      const n = Number(val) || 0;
+      return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function fmtKrw(val) {
+      const n = Math.round(Number(val) || 0);
+      return '₩' + n.toLocaleString('ko-KR');
+    }
+
+    function recalculateAll(showValidationAlert = false) {
+      const goodsVal = parseSumExpression(document.getElementById('goodsPrice').value);
+      const freightVal = parseSumExpression(document.getElementById('freightExpr').value);
+      const rateVal = parseFloat(document.getElementById('exchangeRate').value);
+      const dutyRateVal = parseFloat(document.getElementById('dutyRate').value);
+      const vatRateVal = parseFloat(document.getElementById('vatRate').value);
+      const autoIns = document.getElementById('autoInsuranceChk').checked;
+      const incIns = document.getElementById('includeInsuranceChk').checked;
+      const insInputEl = document.getElementById('insuranceInput');
+
+      if (showValidationAlert) {
+        if (isNaN(goodsVal) || goodsVal < 0) {
+          alert('물품가격(USD)을 정확히 입력해 주세요.');
+          return;
+        }
+        if (isNaN(freightVal) || freightVal < 0) {
+          alert('국제 운송료(USD)를 정확히 입력해 주세요.');
+          return;
+        }
+        if (isNaN(rateVal) || rateVal <= 0) {
+          alert('적용 환율을 0보다 크게 입력해 주세요.');
+          return;
+        }
+        if (isNaN(dutyRateVal) || dutyRateVal < 0) {
+          alert('관세율(%)을 정확히 입력해 주세요.');
+          return;
+        }
+        if (isNaN(vatRateVal) || vatRateVal < 0) {
+          alert('부가가치세율(%)을 정확히 입력해 주세요.');
+          return;
+        }
+      }
+
+      const safeGoods = isNaN(goodsVal) || goodsVal < 0 ? 0 : goodsVal;
+      const safeFreight = isNaN(freightVal) || freightVal < 0 ? 0 : freightVal;
+      const safeRate = isNaN(rateVal) || rateVal <= 0 ? 1400 : rateVal;
+      const safeDutyRate = isNaN(dutyRateVal) || dutyRateVal < 0 ? 0 : dutyRateVal;
+      const safeVatRate = isNaN(vatRateVal) || vatRateVal < 0 ? 0 : vatRateVal;
+
+      let insUsd = parseFloat(insInputEl.value);
+      if (autoIns) {
+        insUsd = calcAutoInsurance(safeGoods);
+        if (document.activeElement !== insInputEl) {
+          insInputEl.value = insUsd.toFixed(2);
+        }
+      } else {
+        insUsd = isNaN(insUsd) || insUsd < 0 ? 0 : insUsd;
+      }
+
+      const effectiveInsUsd = incIns ? insUsd : 0;
+      const cifUsd = safeGoods + safeFreight + effectiveInsUsd;
+      const cifKrw = cifUsd * safeRate;
+
+      const dutyUsd = cifUsd * (safeDutyRate / 100);
+      const dutyKrw = dutyUsd * safeRate;
+
+      const vatUsd = (cifUsd + dutyUsd) * (safeVatRate / 100);
+      const vatKrw = vatUsd * safeRate;
+
+      const totalTaxUsd = dutyUsd + vatUsd;
+      const totalTaxKrw = dutyKrw + vatKrw;
+
+      document.getElementById('cifUsdDisplay').textContent = `${cifUsd.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} USD`;
+      document.getElementById('cifKrwDisplay').textContent = `${Math.round(cifKrw).toLocaleString('ko-KR')}원`;
+
+      document.getElementById('resultRateBadge').textContent = `적용 환율: ${safeRate.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} KRW/USD`;
+      document.getElementById('resDutyRateLabel').textContent = `(${safeDutyRate}%)`;
+      document.getElementById('resVatRateLabel').textContent = `(${safeVatRate}%)`;
+
+      document.getElementById('resGoodsUsd').textContent = fmtUsd(safeGoods);
+      document.getElementById('resGoodsKrw').textContent = fmtKrw(safeGoods * safeRate);
+
+      document.getElementById('resFreightUsd').textContent = fmtUsd(safeFreight);
+      document.getElementById('resFreightKrw').textContent = fmtKrw(safeFreight * safeRate);
+
+      document.getElementById('resInsUsd').textContent = fmtUsd(effectiveInsUsd);
+      document.getElementById('resInsKrw').textContent = fmtKrw(effectiveInsUsd * safeRate);
+
+      document.getElementById('resCifUsd').textContent = fmtUsd(cifUsd);
+      document.getElementById('resCifKrw').textContent = fmtKrw(cifKrw);
+
+      document.getElementById('resDutyUsd').textContent = fmtUsd(dutyUsd);
+      document.getElementById('resDutyKrw').textContent = fmtKrw(dutyKrw);
+
+      document.getElementById('resVatUsd').textContent = fmtUsd(vatUsd);
+      document.getElementById('resVatKrw').textContent = fmtKrw(vatKrw);
+
+      document.getElementById('resTotalTaxUsd').textContent = fmtUsd(totalTaxUsd);
+      document.getElementById('resTotalTaxKrw').textContent = fmtKrw(totalTaxKrw);
+    }
+
+    async function fetchCurrentUsdKrw() {
+      const statusEl = document.getElementById('rateStatusText');
+      const rateEl = document.getElementById('exchangeRate');
+      statusEl.textContent = '조회 중...';
+      try {
+        const res = await fetch('https://open.er-api.com/v6/latest/USD');
+        const data = await res.json();
+        const krw = data && data.rates && data.rates.KRW;
+        if (krw && krw > 0) {
+          rateEl.value = Number(krw).toFixed(2);
+          statusEl.textContent = '실시간 환율 반영됨';
+          recalculateAll(false);
+          return;
+        }
+        statusEl.textContent = '환율 정보를 불러오지 못했습니다. 직접 입력해 주세요.';
+      } catch (err) {
+        statusEl.textContent = '네트워크 사정으로 불러오지 못했습니다. 직접 입력해 주세요.';
+      }
+    }
+
+    function resetCalculator() {
+      document.getElementById('goodsPrice').value = '';
+      document.getElementById('freightExpr').value = '';
+      document.getElementById('autoInsuranceChk').checked = true;
+      document.getElementById('includeInsuranceChk').checked = true;
+      document.getElementById('insuranceInput').disabled = true;
+      document.getElementById('insuranceInput').value = '20.00';
+      document.getElementById('exchangeRate').value = '1400.00';
+      document.getElementById('dutyRate').value = '8';
+      document.getElementById('vatRate').value = '10';
+      document.getElementById('rateStatusText').textContent = '';
+      recalculateAll(false);
+    }
+
+    function bindCalculatorEvents() {
+      const insInput = document.getElementById('insuranceInput');
+      const autoChk = document.getElementById('autoInsuranceChk');
+      insInput.disabled = autoChk.checked;
+
+      autoChk.addEventListener('change', () => {
+        insInput.disabled = autoChk.checked;
+        recalculateAll(false);
+      });
+
+      ['goodsPrice', 'freightExpr', 'insuranceInput', 'exchangeRate', 'dutyRate', 'vatRate'].forEach(id => {
+        const el = document.getElementById(id);
+        el.addEventListener('input', () => recalculateAll(false));
+        el.addEventListener('keydown', e => {
+          if (e.key === 'Enter') recalculateAll(true);
+        });
+      });
+
+      document.getElementById('includeInsuranceChk').addEventListener('change', () => recalculateAll(false));
+      document.getElementById('calcBtn').addEventListener('click', () => recalculateAll(true));
+      document.getElementById('resetBtn').addEventListener('click', resetCalculator);
+      document.getElementById('fetchRateBtn').addEventListener('click', fetchCurrentUsdKrw);
+    }
+  </script>
+</body>
+</html>

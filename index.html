@@ -15,7 +15,7 @@
         })();
     </script>
     <style>
-        body { font-family: 'Pretendard', sans-serif; background-color: #f8fafc; color: #1e293b; }
+        body { font-family: 'Pretard', sans-serif; background-color: #f8fafc; color: #1e293b; }
         .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
         .custom-scrollbar::-webkit-scrollbar-track  { background: #f1f5f9; }
         .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
@@ -106,11 +106,11 @@
                 </div>
                 <span class="text-xs font-bold tracking-tight text-center" data-i18n="quick_cbm">CBM 계산</span>
             </a>
-            <a href="https://www.tradlinx.com/ko/unipass" target="_blank" rel="noopener noreferrer" class="group flex flex-col items-center justify-center gap-1.5 py-3 px-2 rounded-xl text-slate-700 hover:bg-orange-50 hover:text-orange-600 transition-all">
+            <a href="TAX.html" class="group flex flex-col items-center justify-center gap-1.5 py-3 px-2 rounded-xl text-slate-700 hover:bg-orange-50 hover:text-orange-600 transition-all">
                 <div class="w-9 h-9 rounded-xl bg-slate-100 group-hover:bg-orange-600 group-hover:text-white text-slate-600 flex items-center justify-center transition-colors shadow-xs">
-                    <i class="ri-file-search-line text-lg"></i>
+                    <i class="ri-calculator-line text-lg"></i>
                 </div>
-                <span class="text-xs font-bold tracking-tight text-center" data-i18n="quick_customs">통관 조회</span>
+                <span class="text-xs font-bold tracking-tight text-center" data-i18n="quick_tax">관부가세 계산기</span>
             </a>
             <a href="terminal.html" class="group flex flex-col items-center justify-center gap-1.5 py-3 px-2 rounded-xl text-slate-700 hover:bg-orange-50 hover:text-orange-600 transition-all">
                 <div class="w-9 h-9 rounded-xl bg-slate-100 group-hover:bg-orange-600 group-hover:text-white text-slate-600 flex items-center justify-center transition-colors shadow-xs">
@@ -182,36 +182,36 @@
                 <div class="w-14 h-14 rounded-xl bg-white text-orange-600 flex items-center justify-center text-2xl font-bold mb-6 group-hover:bg-white group-hover:text-orange-600 transition-colors shadow-sm">
                     <i class="ri-ship-2-line"></i>
                 </div>
-                <h3 class="text-lg font-bold text-slate-900 mb-2 group-hover:text-white" data-i18n="card1_title">해상 운송 (Ocean)</h3>
-                <p class="text-xs text-slate-600 leading-relaxed mb-4 group-hover:text-orange-100" data-i18n="card1_desc">FCL / LCL 컨테이너 화물, 특수화물(Reefer, Open Top)의 전 세계 안정적 배송 서비스를 제공합니다.</p>
-                <a href="ocean.html" class="text-xs font-semibold text-orange-600 group-hover:text-white inline-flex items-center gap-1"><span data-i18n="more_view">자세히 보기</span> <i class="ri-arrow-right-s-line"></i></a>
-            </div>
-
-            <div class="group bg-slate-50 p-8 rounded-2xl border border-slate-200 shadow-sm hover:bg-orange-600 hover:border-orange-600 transition-all duration-300">
-                <div class="w-14 h-14 rounded-xl bg-white text-orange-600 flex items-center justify-center text-2xl font-bold mb-6 group-hover:bg-white group-hover:text-orange-600 transition-colors shadow-sm">
-                    <i class="ri-plane-line"></i>
-                </div>
-                <h3 class="text-lg font-bold text-slate-900 mb-2 group-hover:text-white" data-i18n="card2_title">항공 운송 (Air)</h3>
-                <p class="text-xs text-slate-600 leading-relaxed mb-4 group-hover:text-orange-100" data-i18n="card2_desc">긴급 화물 및 고가품을 위한 익일 운송 및 전세기 서비스(Charter)로 빠른 납기를 보장합니다.</p>
-                <a href="air.html" class="text-xs font-semibold text-orange-600 group-hover:text-white inline-flex items-center gap-1"><span data-i18n="more_view">자세히 보기</span> <i class="ri-arrow-right-s-line"></i></a>
-            </div>
-
-            <div class="group bg-slate-50 p-8 rounded-2xl border border-slate-200 shadow-sm hover:bg-orange-600 hover:border-orange-600 transition-all duration-300">
-                <div class="w-14 h-14 rounded-xl bg-white text-orange-600 flex items-center justify-center text-2xl font-bold mb-6 group-hover:bg-white group-hover:text-orange-600 transition-colors shadow-sm">
-                    <i class="ri-file-text-line"></i>
-                </div>
-                <h3 class="text-lg font-bold text-slate-900 mb-2 group-hover:text-white" data-i18n="card3_title">통관 대행 (Customs)</h3>
-                <p class="text-xs text-slate-600 leading-relaxed mb-4 group-hover:text-orange-100" data-i18n="card3_desc">복잡한 관세 규정 및 검역 절차를 전문 관세사가 인프라를 활용하여 신속 정확히 처리합니다.</p>
-                <a href="customs.html" class="text-xs font-semibold text-orange-600 group-hover:text-white inline-flex items-center gap-1"><span data-i18n="more_view">자세히 보기</span> <i class="ri-arrow-right-s-line"></i></a>
+                <h3 class="text-lg font-bold text-slate-900 mb-2 group-hover:text-white" data-i18n="card1_title">CBM 계산</h3>
+                <p class="text-xs text-slate-600 leading-relaxed mb-4 group-hover:text-orange-100" data-i18n="card1_desc">화물 크기·중량·수량 입력으로 총 CBM과 R/T, 항공 C/W 및 20·40ft 컨테이너 필요 수량을 바로 계산합니다.</p>
+                <a href="cbm.html" class="text-xs font-semibold text-orange-600 group-hover:text-white inline-flex items-center gap-1"><span data-i18n="more_view">자세히 보기</span> <i class="ri-arrow-right-s-line"></i></a>
             </div>
 
             <div class="group bg-slate-50 p-8 rounded-2xl border border-slate-200 shadow-sm hover:bg-orange-600 hover:border-orange-600 transition-all duration-300">
                 <div class="w-14 h-14 rounded-xl bg-white text-orange-600 flex items-center justify-center text-2xl font-bold mb-6 group-hover:bg-white group-hover:text-orange-600 transition-colors shadow-sm">
                     <i class="ri-store-2-line"></i>
                 </div>
-                <h3 class="text-lg font-bold text-slate-900 mb-2 group-hover:text-white" data-i18n="card4_title">보세 창고 및 3PL</h3>
-                <p class="text-xs text-slate-600 leading-relaxed mb-4 group-hover:text-orange-100" data-i18n="card4_desc">최신 스마트 창고 관리 시스템(WMS) 기반의 입출고, 재고 관리 및 패킹 솔루션을 제공합니다.</p>
-                <a href="index.html" class="text-xs font-semibold text-orange-600 group-hover:text-white inline-flex items-center gap-1"><span data-i18n="more_view">자세히 보기</span> <i class="ri-arrow-right-s-line"></i></a>
+                <h3 class="text-lg font-bold text-slate-900 mb-2 group-hover:text-white" data-i18n="card4_title">관부가세 계산기</h3>
+                <p class="text-xs text-slate-600 leading-relaxed mb-4 group-hover:text-orange-100" data-i18n="card4_desc">수입 화물의 물품가와 운임·환율·세율을 반영해 예상 관부가세와 총 세액을 빠르게 확인하세요.</p>
+                <a href="TAX.html" class="text-xs font-semibold text-orange-600 group-hover:text-white inline-flex items-center gap-1"><span data-i18n="more_view">자세히 보기</span> <i class="ri-arrow-right-s-line"></i></a>
+            </div>
+
+            <div class="group bg-slate-50 p-8 rounded-2xl border border-slate-200 shadow-sm hover:bg-orange-600 hover:border-orange-600 transition-all duration-300">
+                <div class="w-14 h-14 rounded-xl bg-white text-orange-600 flex items-center justify-center text-2xl font-bold mb-6 group-hover:bg-white group-hover:text-orange-600 transition-colors shadow-sm">
+                    <i class="ri-plane-line"></i>
+                </div>
+                <h3 class="text-lg font-bold text-slate-900 mb-2 group-hover:text-white" data-i18n="card2_title">터미널 정보</h3>
+                <p class="text-xs text-slate-600 leading-relaxed mb-4 group-hover:text-orange-100" data-i18n="card2_desc">주요 항만 컨테이너 터미널 위치와 반출입·선석 스케줄 및 현장 정보를 한눈에 확인할 수 있습니다.</p>
+                <a href="terminal.html" class="text-xs font-semibold text-orange-600 group-hover:text-white inline-flex items-center gap-1"><span data-i18n="more_view">자세히 보기</span> <i class="ri-arrow-right-s-line"></i></a>
+            </div>
+
+            <div class="group bg-slate-50 p-8 rounded-2xl border border-slate-200 shadow-sm hover:bg-orange-600 hover:border-orange-600 transition-all duration-300">
+                <div class="w-14 h-14 rounded-xl bg-white text-orange-600 flex items-center justify-center text-2xl font-bold mb-6 group-hover:bg-white group-hover:text-orange-600 transition-colors shadow-sm">
+                    <i class="ri-file-text-line"></i>
+                </div>
+                <h3 class="text-lg font-bold text-slate-900 mb-2 group-hover:text-white" data-i18n="card3_title">인코텀즈</h3>
+                <p class="text-xs text-slate-600 leading-relaxed mb-4 group-hover:text-orange-100" data-i18n="card3_desc">거래 조건별 위험 이전 시점과 운임·보험·통관 부담 범위를 정리해 실무 기준을 명확히 합니다.</p>
+                <a href="incotermss.html" class="text-xs font-semibold text-orange-600 group-hover:text-white inline-flex items-center gap-1"><span data-i18n="more_view">자세히 보기</span> <i class="ri-arrow-right-s-line"></i></a>
             </div>
         </div>
 
@@ -401,8 +401,8 @@
                             <input type="tel" name="user_phone" required placeholder="010-1234-5678" class="w-full px-4 py-3.5 bg-slate-900 border border-slate-700 rounded-xl text-sm text-white focus:outline-none focus:border-orange-500 placeholder-slate-500">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-300 mb-2">이메일 주소 *</label>
-                            <input type="email" name="user_email" required placeholder="future@futuregls.com" class="w-full px-4 py-3.5 bg-slate-900 border border-slate-700 rounded-xl text-sm text-white focus:outline-none focus:border-orange-500 placeholder-slate-500">
+                            <label class="block text-xs font-semibold text-slate-300 mb-2" data-i18n="form_email">이메일 주소 *</label>
+                            <input type="email" name="user_email" required placeholder="future@futuregls.com" data-i18n-placeholder="form_email_ph" class="w-full px-4 py-3.5 bg-slate-900 border border-slate-700 rounded-xl text-sm text-white focus:outline-none focus:border-orange-500 placeholder-slate-500">
                         </div>
                     </div>
 
@@ -484,7 +484,7 @@
     <script>
         const i18nData = {
             en: {
-                cs_center: "Customer Center: 02-712-0410(Rep) (Weekdays 09:00 - 18:00)",
+                cs_center: "Customer Center: 02-712-0410(Rep) | Fax: 02-712-0411 (Weekdays 09:00 - 18:00)",
                 nav_tracking: "Cargo Tracking",
                 nav_exchange: "Exchange Rates",
                 nav_quote: "Get a Quote",
@@ -498,7 +498,7 @@
                 btn_quote: "Request Quote",
                 btn_admin: "Admin",
                 quick_cbm: "CBM Calc",
-                quick_customs: "Customs Check",
+                quick_tax: "Duty & VAT Calc",
                 quick_terminal: "Terminal Info",
                 quick_incoterms: "Incoterms",
                 hero_tag: "SMART GLOBAL FORWARDING PARTNER",
@@ -509,14 +509,14 @@
                 svc_sub: "OUR CORE SERVICES & NEWS",
                 svc_title: "Integrated Logistics Solutions from Sea to Air",
                 svc_desc: "We support optimal logistics routes and a transparent settlement system tailored to import/export clients.",
-                card1_title: "Ocean Freight",
-                card1_desc: "We provide stable worldwide delivery services for FCL / LCL container cargo and special cargo.",
-                card2_title: "Air Freight",
-                card2_desc: "Fast delivery guaranteed with next-day shipping and charter services for emergency cargo.",
-                card3_title: "Customs Clearance",
-                card3_desc: "Professional customs brokers quickly and accurately process complex tariff regulations.",
-                card4_title: "Bonded Warehouse & 3PL",
-                card4_desc: "We provide inbound/outbound, inventory management, and packing solutions based on WMS.",
+                card1_title: "CBM Calculator",
+                card1_desc: "Calculate total CBM, R/T, air C/W, and required 20/40ft container counts by entering dimensions, weight, and quantity.",
+                card2_title: "Terminal Info",
+                card2_desc: "Check major container terminal locations, gate/berth schedules, and site details at a glance.",
+                card3_title: "Incoterms",
+                card3_desc: "Clarify operational standards by comparing risk transfer points and freight, insurance, and customs responsibilities.",
+                card4_title: "Duty & VAT Calc",
+                card4_desc: "Quickly estimate CIF value, customs duty, and VAT using goods price, freight, exchange rate, and tariff rate.",
                 more_view: "Learn More",
                 tab_notice: "Notices",
                 tab_news: "Industry News",
@@ -526,24 +526,24 @@
                 track_box1_title: "Cargo Tracking",
                 track_box1_desc: "Select a carrier and enter your B/L number to instantly connect.",
                 customs_box_title: "Customs Clearance",
-                customs_box_desc: "Pick MBL or HBL and enter your B/L number to check import customs status.",
+                customs_box_desc: "Select MBL or HBL and enter your B/L number to check import customs status immediately.",
                 customs_bl_placeholder: "e.g. HLCU... / HDMU26001234",
                 customs_btn: "Customs Search ↗",
                 customs_info1: "✓ Enter alphanumeric B/L No. accurately.",
-                vessel_box_title: "Vessel Schedule",
-                vessel_box_desc: "Enter the vessel name to check terminal schedule information such as departure and arrival dates.",
-                vessel_placeholder: "e.g. HYUNDAI DREAM / HMM",
+                vessel_box_title: "Vessel Search",
+                vessel_box_desc: "Enter the vessel name to check terminal schedule information such as departure port and arrival date.",
+                vessel_placeholder: "e.g. HYUNDAI DREAM",
                 vessel_btn: "Vessel Schedule ↗",
-                vessel_info1: "✓ Vessel name is copied and redirected to the schedule site on click.",
+                vessel_info1: "✓ Clicking copies the vessel name automatically and opens the terminal schedule window.",
                 opt_kmtc: "KMTC",
                 opt_sinokor: "Sinokor",
                 opt_doowoo: "Doowoo",
                 track_placeholder: "Enter B/L No.",
                 track_btn: "Real-Time Search ↗",
                 track_info1: "✓ B/L number is automatically copied to clipboard on search",
-                exch_tag: "LIVE EXCHANGE RATES",
-                exch_title: "Today's Exchange Rates & Ship Schedules",
-                exch_desc: "Accurately check exchange rates and vessel schedules.",
+                exch_tag: "LIVE EXCHANGE RATES & SCHEDULES",
+                exch_title: "Today's Exchange Rates & Live Vessel Schedules",
+                exch_desc: "Check global financial exchange rates and import/export vessel schedules at a glance.",
                 rate_table_title: "Major Currency Exchange Rates (vs KRW)",
                 rate_loading: "Loading real-time rates...",
                 rate_notice: "<i class=\"ri-information-line text-orange-600\"></i> Actual logistics settlement rates may slightly vary depending on carrier and customs application timing.",
@@ -560,38 +560,40 @@
                 sched_btn: "Search Schedule ↗",
                 quote_tag: "FAST & EASY QUOTE",
                 quote_title: "Request Custom Logistics Quote",
-                quote_desc: "Leave your details and our forwarder will provide an optimal quote.",
+                quote_desc: "Leave your details and our forwarder will provide an optimal quote within 2 hours.",
                 form_name: "Company / Contact Name *",
                 form_name_ph: "Future Global / Manager Kim",
                 form_phone: "Phone Number *",
+                form_email: "Email Address *",
+                form_email_ph: "future@futuregls.com",
                 form_mode: "Transport Mode",
                 opt_mode1: "Ocean Freight (FCL)",
                 opt_mode2: "Ocean Freight (LCL)",
                 opt_mode3: "Air Freight (Air)",
                 opt_mode4: "Customs/Warehouse Only",
                 form_pol: "Port of Loading (POL)",
-                form_pol_ph: "e.g. Shanghai, China",
+                form_pol_ph: "e.g. SHANGHAI, CHINA",
                 form_pod: "Port of Discharge (POD)",
-                form_pod_ph: "e.g. Busan, Korea",
+                form_pod_ph: "e.g. BUSAN, KOREA",
                 form_memo: "Cargo Info & Inquiries",
-                form_memo_ph: "Please write cargo type, CBM/weight, etc.",
+                form_memo_ph: "Please write cargo type, CBM/weight, estimated shipment date, etc.",
                 form_submit: "Submit Free Quote Application",
                 footer_desc: "New standard in global logistics, FUTURE GLS.<br>Safely delivering your business value worldwide.",
                 footer_col1_title: "Key Services",
                 footer_s1: "Ocean Freight (FCL/LCL)",
                 footer_s2: "Air Freight",
-                footer_s3: "Customs Clearance",
-                footer_s4: "Bonded Warehouse",
+                footer_s3: "Customs Clearance Agency",
+                footer_s4: "Bonded Warehouse Management",
                 footer_col2_title: "Customer Center",
-                footer_tel: "Phone: 02-712-0410(Rep)",
+                footer_tel: "Tel: 02-712-0410(Rep)",
                 footer_fax: "Fax: 02-712-0411",
                 footer_email: "Email: future@futuregls.com",
                 footer_hours: "Hours: Weekdays 09:00 - 18:00",
-                footer_col3_title: "Headquarters",
-              footer_addr: "9th Floor, 13 Teheran-ro 64-gil, Gangnam-gu, Seoul, Korea<br>Business Registration No.: 105-87-87676 <br> CEO: Juman Jung"
+                footer_col3_title: "Head Office",
+                footer_addr: "9th Floor, 13 Teheran-ro 64-gil, Gangnam-gu, Seoul, Korea<br>Business Registration No.: 105-87-87676 <br> CEO: Juman Jung"
             },
             "zh-CN": {
-                cs_center: "客服中心：02-712-0410(Rep)",
+                cs_center: "客服中心：02-712-0410(Rep) | 传真：02-712-0411 (工作日 09:00 - 18:00)",
                 nav_tracking: "货物追踪",
                 nav_exchange: "汇率查询",
                 nav_quote: "报价申请",
@@ -605,7 +607,7 @@
                 btn_quote: "报价申请",
                 btn_admin: "Admin",
                 quick_cbm: "CBM计算",
-                quick_customs: "通关查询",
+                quick_tax: "关税计算器",
                 quick_terminal: "码头信息",
                 quick_incoterms: "贸易术语",
                 hero_tag: "SMART GLOBAL FORWARDING PARTNER",
@@ -615,10 +617,15 @@
                 hero_btn2: "实时货物追踪",
                 svc_sub: "OUR CORE SERVICES & NEWS",
                 svc_title: "从海运到空运的综合物流解决方案",
-                card1_title: "海上运输 (Ocean)",
-                card2_title: "航空运输 (Air)",
-                card3_title: "清关代理 (Customs)",
-                card4_title: "保税仓库及 3PL",
+                svc_desc: "为进出口客户提供契合货物特性的最优物流路径与透明结算体系。",
+                card1_title: "CBM计算",
+                card1_desc: "输入货物尺寸、重量与数量，即可计算总 CBM、R/T、空运 C/W 及所需 20/40ft 集装箱数量。",
+                card2_title: "码头信息",
+                card2_desc: "一目了然查看主要港口集装箱码头位置、进出场/泊位船期及现场信息。",
+                card3_title: "贸易术语",
+                card3_desc: "梳理各贸易条件下的风险转移时点及运费、保险、清关费用承担范围，明确实务标准。",
+                card4_title: "关税计算器",
+                card4_desc: "结合进口货物货值、运费、汇率与税率，快速核对预估关税、增值税及总税额。",
                 more_view: "查看详情",
                 tab_notice: "公告事项",
                 tab_news: "行业动态",
@@ -628,28 +635,28 @@
                 track_box1_title: "货物实时追踪",
                 track_box1_desc: "选择船公司并输入B/L单号即可立即连接官方追踪系统。",
                 customs_box_title: "通关查询",
-                customs_box_desc: "选择MBL或HBL并输入B/L单号，即可快速查看进口通关动态。",
+                customs_box_desc: "选择MBL或HBL并输入B/L单号，即可立即查看进口通关状态。",
                 customs_bl_placeholder: "例: HLCU... / HDMU26001234",
                 customs_btn: "通关查询 ↗",
                 customs_info1: "✓ 请准确输入英文字母与数字组合的B/L号。",
                 vessel_box_title: "船舶查询",
                 vessel_box_desc: "输入船名即可确认起运港、到达日等码头船期信息。",
-                vessel_placeholder: "例: HYUNDAI DREAM / HMM",
+                vessel_placeholder: "例: HYUNDAI DREAM",
                 vessel_btn: "船舶船期查询 ↗",
-                vessel_info1: "✓ 点击查询按钮时将复制船名并跳转至船期网站。",
+                vessel_info1: "✓ 点击按钮时将自动复制船名并打开码头船期窗口。",
                 opt_kmtc: "高丽海运",
                 opt_sinokor: "长锦商船",
                 opt_doowoo: "斗友海运",
                 track_placeholder: "请输入B/L单号",
                 track_btn: "实时查询 ↗",
                 track_info1: "✓ 点击查询按钮时将自动复制B/L单号",
-                exch_tag: "LIVE EXCHANGE RATES",
-                exch_title: "今日汇率及船期查询",
-                exch_desc: "准确计算物流费用并查询船期。",
-                rate_table_title: "主要货币汇率信息",
+                exch_tag: "LIVE EXCHANGE RATES & SCHEDULES",
+                exch_title: "今日汇率及实时船期查询",
+                exch_desc: "一目了然查看全球金融市场汇率信息与专业进出口船舶航行日程。",
+                rate_table_title: "主要货币汇率信息 (KRW 기준)",
                 rate_loading: "正在实时加载...",
                 rate_notice: "<i class=\"ri-information-line text-orange-600\"></i> 实际物流结算汇率可能会因船公司及海关适用时间而产生微小差异。",
-                th_currency: "币种名称",
+                th_currency: "币种名称 (Code)",
                 th_base: "基准汇率",
                 th_buy: "现钞买入价",
                 th_sell: "现钞卖出价",
@@ -664,23 +671,25 @@
                 quote_title: "申请定制物流报价",
                 quote_desc: "请留下详细信息，我们的货运代理将在2小时内为您提供最佳报价。",
                 form_name: "公司名称 / 负责人姓名 *",
-                form_name_ph: "未来全球",
+                form_name_ph: "(株)未来全球 / 洪吉童 组长",
                 form_phone: "联系电话 *",
+                form_email: "电子邮箱 *",
+                form_email_ph: "future@futuregls.com",
                 form_mode: "运输模式",
                 opt_mode1: "海上运输 (FCL)",
                 opt_mode2: "海上运输 (LCL)",
                 opt_mode3: "航空运输 (Air)",
                 opt_mode4: "仅清关/仓储代理",
                 form_pol: "起运港 (POL)",
-                form_pol_ph: "例: 上海",
+                form_pol_ph: "例: SHANGHAI, CHINA",
                 form_pod: "目的港 (POD)",
-                form_pod_ph: "例: 釜山",
+                form_pod_ph: "例: BUSAN, KOREA",
                 form_memo: "货物信息及咨询事项",
                 form_memo_ph: "请填写货物种类、CBM/重量、预计出货日期等。",
                 form_submit: "提交免费报价申请",
                 footer_desc: "全球物流新标准，FUTURE GLS.<br>安全地将您的商业价值传递至全球。",
                 footer_col1_title: "主要服务",
-                footer_s1: "海上运输",
+                footer_s1: "海上运输 (FCL/LCL)",
                 footer_s2: "航空货物运输",
                 footer_s3: "进出口清关代理",
                 footer_s4: "保税仓库管理",
@@ -690,10 +699,10 @@
                 footer_email: "邮箱：future@futuregls.com",
                 footer_hours: "工作时间：工作日 09:00 - 18:00",
                 footer_col3_title: "总部地址",
-                footer_addr: "首尔特别市江南区德黑兰路64街13号9楼<br>企业注册号: 105-87-87676  <br>代表理事: 郑周满",
+                footer_addr: "首尔特别市江南区德黑兰路64街13号9楼<br> (大峙洞、枫林I-One Lemon) <br>企业注册号: 105-87-87676  <br>代表理事: 郑周满",
             },
             ja: {
-                cs_center: "カスタマーセンター：02-712-0410(Rep)",
+                cs_center: "カスタマーセンター：02-712-0410(Rep) | FAX：02-712-0411 (平日 09:00 - 18:00)",
                 nav_tracking: "貨物追跡",
                 nav_exchange: "為替照会",
                 nav_quote: "お見積り",
@@ -707,7 +716,7 @@
                 btn_quote: "お見積り",
                 btn_admin: "Admin",
                 quick_cbm: "CBM計算",
-                quick_customs: "通関照会",
+                quick_tax: "関税計算機",
                 quick_terminal: "ターミナル情報",
                 quick_incoterms: "インコタームズ",
                 hero_tag: "SMART GLOBAL FORWARDING PARTNER",
@@ -717,10 +726,15 @@
                 hero_btn2: "貨物リアルタイム追跡",
                 svc_sub: "OUR CORE SERVICES & NEWS",
                 svc_title: "海上から航空まで統合物流ソリューション",
-                card1_title: "海上輸送 (Ocean)",
-                card2_title: "航空輸送 (Air)",
-                card3_title: "通関代行 (Customs)",
-                card4_title: "保税倉庫および 3PL",
+                svc_desc: "輸出入顧客の特性に合わせた最適な物流ルートと透明な精算体制をサポートします。",
+                card1_title: "CBM計算",
+                card1_desc: "貨物サイズ・重量・数量を入力して、総CBM、R/T、航空C/Wおよび20・40ftコンテナ必要本数をすぐ計算します。",
+                card2_title: "ターミナル情報",
+                card2_desc: "主要港湾コンテナターミナルの位置や搬出入・バーススケジュール、現場情報を一目で確認できます。",
+                card3_title: "インコタームズ",
+                card3_desc: "取引条件別のリスク移転時点や運賃・保険・通関の負担範囲を整理し、実務基準を明確にします。",
+                card4_title: "関税計算機",
+                card4_desc: "輸入貨物の物品価格や運賃・為替・税率を反映し、予想関税・付加価値税および合計税額を素早く確認できます。",
                 more_view: "詳細を見る",
                 tab_notice: "お知らせ",
                 tab_news: "業界ニュース",
@@ -730,28 +744,28 @@
                 track_box1_title: "貨物リアルタイム追跡",
                 track_box1_desc: "船会社を選択し、B/L番号を入力すると公式トラッキングシステムにすぐ接続されます。",
                 customs_box_title: "通関照会",
-                customs_box_desc: "MBLまたはHBLを選び、B/L番号を入力すると輸入通関の動きをすぐ確認できます。",
+                customs_box_desc: "MBLまたはHBLを選び、B/L番号を入力すると輸入通関状況をすぐ確認できます。",
                 customs_bl_placeholder: "例: HLCU... / HDMU26001234",
                 customs_btn: "通関照会 ↗",
                 customs_info1: "✓ 英数字のB/L番号を正確に入力してください。",
                 vessel_box_title: "船舶照会",
                 vessel_box_desc: "船名を入力すると、出港地や到着日などのターミナルスケジュール情報をご確認いただけます。",
-                vessel_placeholder: "例: HYUNDAI DREAM / HMM",
+                vessel_placeholder: "例: HYUNDAI DREAM",
                 vessel_btn: "船舶スケジュール照会 ↗",
-                vessel_info1: "✓ 照会ボタンクリック時に船名がコピーされ、ターミナルスケジュールサイトに移動します。",
+                vessel_info1: "✓ ボタンクリック時に船名が自動コピーされ、ターミナルスケジュール画面が開きます。",
                 opt_kmtc: "高麗海運",
                 opt_sinokor: "長錦商船",
                 opt_doowoo: "斗友海運",
                 track_placeholder: "B/L番号を入力",
                 track_btn: "リアルタイム照会 ↗",
                 track_info1: "✓ 照会ボタンクリック時にB/L番号が自動コピーされます",
-                exch_tag: "LIVE EXCHANGE RATES",
-                exch_title: "本日の為替レートおよび船便スケジュール",
-                exch_desc: "為替情報と運行スケジュールを正確に確認できます。",
-                rate_table_title: "主要通貨為替情報",
+                exch_tag: "LIVE EXCHANGE RATES & SCHEDULES",
+                exch_title: "本日の為替レートおよびリアルタイム船舶スケジュール",
+                exch_desc: "グローバル金融市場の為替情報と専門輸出入船舶の運航スケジュールを一目で確認できます。",
+                rate_table_title: "主要通貨為替情報 (KRW基準)",
                 rate_loading: "リアルタイム読込中...",
                 rate_notice: "<i class=\"ri-information-line text-orange-600\"></i> 実際の物流費精算時の為替レートは、船社および税関の適用時点により微細な差が生じる場合があります。",
-                th_currency: "通貨名",
+                th_currency: "通貨名 (Code)",
                 th_base: "売買基準レート",
                 th_buy: "現金購入時",
                 th_sell: "現金売却時",
@@ -765,24 +779,26 @@
                 quote_tag: "FAST & EASY QUOTE",
                 quote_title: "カスタム物流お見積り依頼",
                 quote_desc: "詳細な内容を残していただければ、担当フォワーダーが2時間以内に最適なお見積りをご案内いたします。",
-                form_name: "会社名 / 담당자명 *",
-                form_name_ph: "フューチャーグローバル",
+                form_name: "会社名 / 担当者名 *",
+                form_name_ph: "(株)フューチャーグローバル / ホン・ギルドン チーム長",
                 form_phone: "連絡先 *",
+                form_email: "メールアドレス *",
+                form_email_ph: "future@futuregls.com",
                 form_mode: "輸送モード",
                 opt_mode1: "海上輸送 (FCL)",
                 opt_mode2: "海上輸送 (LCL)",
                 opt_mode3: "航空輸送 (Air)",
                 opt_mode4: "通関/倉庫代行のみ",
                 form_pol: "出発地 (POL)",
-                form_pol_ph: "例: 上海",
+                form_pol_ph: "例: SHANGHAI, CHINA",
                 form_pod: "到着地 (POD)",
-                form_pod_ph: "例: 釜山",
+                form_pod_ph: "例: BUSAN, KOREA",
                 form_memo: "貨物情報およびお問い合わせ",
                 form_memo_ph: "貨物の種類、CBM/重量、出荷予定日などをご記入ください。",
                 form_submit: "無料お見積り申請を提出する",
                 footer_desc: "グローバル物流の新しい基準、FUTURE GLS.<br>お客様のビジネス価値を世界中に安全にお届けします。",
                 footer_col1_title: "主要サービス",
-                footer_s1: "海上輸送",
+                footer_s1: "海上輸送 (FCL/LCL)",
                 footer_s2: "航空貨物輸送",
                 footer_s3: "輸出入通関代行",
                 footer_s4: "保税倉庫管理",
@@ -792,7 +808,7 @@
                 footer_email: "メール：future@futuregls.com",
                 footer_hours: "営業時間：平日 09:00 - 18:00",
                 footer_col3_title: "本社所在地",
-                footer_addr: "ソウル特別市江南区テヘラン路64ギル13、9階<br> 事業者登録番号: 105-87-87676<br> 代表取締役: 鄭周満"
+                footer_addr: "ソウル特別市江南区テヘラン路64ギル13、9階<br> (大峙洞、豊林アイワンレモン) <br> 事業者登録番号: 105-87-87676<br> 代表取締役: 鄭周満"
             }
         };
 
@@ -863,7 +879,11 @@
             if (lang === 'ko') {
                 document.documentElement.setAttribute('lang', 'ko');
                 document.querySelectorAll('[data-i18n]').forEach(el => {
-                    if (originalTextCache.has(el)) el.innerHTML = originalTextCache.get(el);
+                    if (originalTextCache.has(el)) {
+                        const raw = originalTextCache.get(el);
+                        if (el.tagName === 'OPTION') el.textContent = raw;
+                        else el.innerHTML = raw;
+                    }
                 });
                 document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
                     if (originalTextCache.has(el)) el.placeholder = originalTextCache.get(el);
@@ -878,7 +898,8 @@
             document.querySelectorAll('[data-i18n]').forEach(el => {
                 const key = el.getAttribute('data-i18n');
                 if (dict[key]) {
-                    el.innerHTML = dict[key];
+                    if (el.tagName === 'OPTION') el.textContent = dict[key];
+                    else el.innerHTML = dict[key];
                 }
             });
 
