@@ -196,8 +196,8 @@
                     <h2 class="text-base font-extrabold text-slate-900" data-i18n="sec04_title">비용·위험 부담</h2>
                 </div>
                 <div class="flex items-center gap-2 text-xs font-bold">
-                    <span id="badgeSellerCount" class="px-2.5 py-1 rounded-md bg-orange-600 text-white">매도인 1</span>
-                    <span id="badgeBuyerCount" class="px-2.5 py-1 rounded-md bg-slate-200 text-slate-800">매수인 10</span>
+                    <span id="badgeSellerCount" class="px-2.5 py-1 rounded-md bg-orange-600 text-white">매도인 부담 1</span>
+                    <span id="badgeBuyerCount" class="px-2.5 py-1 rounded-md bg-slate-200 text-slate-800">매수인 부담 10</span>
                 </div>
             </div>
 
@@ -586,7 +586,7 @@
             CPT: {
                 code: "CPT", en: "Carriage Paid To", ko: "운송비지급인도", mode: "any",
                 modeText: "Any Mode", riskText: "Delivery to First Carrier",
-                sellerUpTo: 1, riskNodeIdx: 1, related: "CIP",
+                sellerUpTo: 5, riskNodeIdx: 1, related: "CIP",
                 burden: ["S", "S", "S", "S", "S", "S", "S", "-", "B", "B", "B", "B"],
                 i18n: {
                     ko: {
@@ -634,7 +634,7 @@
             CIP: {
                 code: "CIP", en: "Carriage and Insurance Paid To", ko: "운송비·보험료지급인도", mode: "any",
                 modeText: "Any Mode", riskText: "Delivery to First Carrier",
-                sellerUpTo: 1, riskNodeIdx: 1, related: "CIF",
+                sellerUpTo: 5, riskNodeIdx: 1, related: "CIF",
                 burden: ["S", "S", "S", "S", "S", "S", "S", "S", "B", "B", "B", "B"],
                 i18n: {
                     ko: {
@@ -730,7 +730,7 @@
             DPU: {
                 code: "DPU", en: "Delivered at Place Unloaded", ko: "도착지양하인도", mode: "any",
                 modeText: "Any Mode", riskText: "After Unloading at Named Place",
-                sellerUpTo: 7, riskNodeIdx: 7, related: "DAP",
+                sellerUpTo: 6, riskNodeIdx: 7, related: "DAP",
                 burden: ["S", "S", "S", "S", "S", "S", "S", "-", "S", "S", "S", "B"],
                 i18n: {
                     ko: {
@@ -922,7 +922,7 @@
             CFR: {
                 code: "CFR", en: "Cost and Freight", ko: "운임포함인도", mode: "sea",
                 modeText: "Sea & Inland Waterway", riskText: "On Board Vessel",
-                sellerUpTo: 3, riskNodeIdx: 3, related: "CIF",
+                sellerUpTo: 5, riskNodeIdx: 3, related: "CIF",
                 burden: ["S", "S", "S", "S", "S", "S", "S", "-", "B", "B", "B", "B"],
                 i18n: {
                     ko: {
@@ -970,7 +970,7 @@
             CIF: {
                 code: "CIF", en: "Cost, Insurance and Freight", ko: "운임·보험료포함인도", mode: "sea",
                 modeText: "Sea & Inland Waterway", riskText: "On Board Vessel",
-                sellerUpTo: 3, riskNodeIdx: 3, related: "CFR",
+                sellerUpTo: 5, riskNodeIdx: 3, related: "CFR",
                 burden: ["S", "S", "S", "S", "S", "S", "S", "S", "B", "B", "B", "B"],
                 i18n: {
                     ko: {
